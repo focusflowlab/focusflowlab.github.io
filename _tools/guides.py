@@ -479,9 +479,9 @@ GUIDES = [
 <p>Prefer paper? The <a href="/planners/gre-8-week-planner/">GRE 8-week planner</a> has an exam map, weekly and daily pages, a practice test log and an error log for [[P]]. It is independent study material and is not affiliated with or endorsed by ETS.</p>"""),
        ]),
   dict(slug="naplex-study-plan-8-weeks", tag="Exam plans", date="2026-11-02",
-       title="NAPLEX Study Plan: An 8-Week Schedule by Content Domain",
+       title="NAPLEX Study Schedule and 8-Week Study Plan",
        h1="An 8-week NAPLEX study plan",
-       desc="An 8-week NAPLEX study plan built on the current NABP content outline: how the exam is weighted, what to study each week, calculations and practice tests.",
+       desc="An 8-week NAPLEX study schedule built on the current NABP content outline: how the exam is weighted, what to study each week, calculations and practice tests.",
        lead="The NAPLEX outline changed in May 2025. Here is an 8-week plan weighted to where the questions are.",
        card="An 8-week NAPLEX plan weighted to the current content outline.",
        kit="The free Study Focus Kit has printable worksheets for phone distractions, notes and long study days.",
@@ -518,6 +518,35 @@ GUIDES = [
          ("How many hours?", """<p>Many graduates study for 4 to 8 weeks, often around 120 to 300 hours. That is a common planning range, not an official figure. If you are short on time, shorten the therapeutics weeks and keep the daily calculations and practice questions.</p>"""),
          ("Make it fit your dates", """<p>Not exactly 8 weeks? The free <a href="/study-plan/naplex/">NAPLEX study plan generator</a> builds a plan from your exam date and daily hours.</p>
 <p>Prefer paper? The <a href="/planners/naplex-8-week-planner/">NAPLEX 8-week planner</a> has an exam map, weekly and daily pages and an error log for [[P]]. It is independent study material and is not affiliated with or endorsed by NABP.</p>"""),
+       ]),
+  dict(slug="pance-study-plan-4-weeks", tag="Exam plans", date="2026-11-30",
+       title="4-Week PANCE Study Plan: A Focused Review Schedule",
+       h1="A 4-week PANCE study plan",
+       desc="A 4-week PANCE study schedule for a focused final review: weighted to the NCCPA blueprint, with daily questions, two full-length practice exams and a light last week.",
+       lead="Four weeks is a review plan, not a first pass. It works best if you finished PA school recently and need to sharpen, not relearn.",
+       card="A 4-week PANCE review weighted to the NCCPA blueprint.",
+       kit="The free Study Focus Kit has printable worksheets for long study days and recall.",
+       sections=[
+         ("The 4-week plan at a glance", """<div class="table-scroll"><table class="mini-table">
+<thead><tr><th scope="col">Week</th><th scope="col">Focus</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Baseline practice exam, then cardiovascular and pulmonary, the two largest content shares.</td></tr>
+<tr><td>2</td><td>GI/nutrition, musculoskeletal, infectious disease and neurology, with a daily mixed question block.</td></tr>
+<tr><td>3</td><td>Psychiatry, reproductive and the smaller systems, then a timed full-length practice exam at the end of the week.</td></tr>
+<tr><td>4</td><td>Review every miss from both practice exams, one short mixed set, and light last days.</td></tr>
+</tbody></table></div>
+<p>To turn this into dated days from your test date, use the <a href="/study-plan/pance/">PANCE study plan generator</a>. If you have more time, the <a href="/guides/pance-study-plan-8-weeks/">8-week PANCE study plan</a> gives each system more room.</p>"""),
+         ("Is 4 weeks enough for the PANCE?", """<p>It can be for a focused review if your foundation from PA school is solid and you can study most of the day. It is tight if you are working full time or found a baseline practice exam hard. Our rough guide is that a 4-week review needs about 5 to 6 hours a day to cover every system once and leave time for full-length practice; that is our own estimate, not an NCCPA figure.</p>
+<p>Take a practice exam in the first days. If your weakest systems cover a large share of the blueprint, consider booking a later date.</p>"""),
+         ("How the PANCE is built", """<p>NCCPA lists the PANCE as 300 multiple-choice questions in five blocks of 60, with 60 minutes per block and 45 minutes of break time in total that you manage yourself. Once you leave a block you cannot return to it. Check <a href="https://www.nccpa.net/become-certified/pance-blueprint/" rel="noopener">nccpa.net</a> for the blueprint version that applies to your test date.</p>
+<p>The largest medical content shares are cardiovascular (11%), pulmonary (9%), gastrointestinal/nutrition (8%) and musculoskeletal (8%). By task, the biggest are formulating the most likely diagnosis (18%), history taking and physical examination (16%), clinical intervention (16%) and pharmaceutical therapeutics (15%). So in a short review, practise deciding what is going on and what to do, not just recalling facts.</p>"""),
+         ("Daily rhythm", """<ul>
+<li>One timed block of mixed questions each day, then review every question, right or wrong.</li>
+<li>Log each miss in the <a href="/tools/error-log/">error log</a> with the reason, so week 4 is targeted.</li>
+<li>Keep drugs and classic findings in <a href="/tools/flashcards/">flashcards</a>, a little each day.</li>
+<li>Practise full-length pacing with the <a href="/tools/test-time-calculator/">test time calculator</a>: 60 minutes for 60 questions is one minute per question.</li>
+</ul>"""),
+         ("The last days", """<p>Keep the last two days light: your error log and a short set, no new topics. Plan your break budget across the five blocks before test day, bring valid ID as NCCPA and your test centre require, and sleep.</p>"""),
        ]),
   dict(slug="pance-study-plan-8-weeks", tag="Exam plans", date="2026-11-02",
        title="PANCE Study Plan: 8 Weeks by Organ System",
@@ -1095,6 +1124,7 @@ REFS = {
   "how-to-pace-yourself-on-a-timed-exam": "GMAC, mba.com. NCCPA, nccpa.net. NABP, nabp.pharmacy. Confirm current test lengths on each site.",
   "gmat-study-plan-8-weeks": "GMAC. GMAT exam structure and score guide, mba.com.",
   "dat-study-schedule-10-weeks": "American Dental Association. Dental Admission Test (DAT) 2026 Candidate Guide and exam page, ada.org.",
+  "pance-study-plan-4-weeks": "NCCPA. PANCE content blueprint (effective January 2025) and test day information, nccpa.net. Hours per day is our own estimate.",
   "pance-study-plan-8-weeks": "NCCPA. PANCE content blueprint (effective January 2025) and What to Expect on Test Day, nccpa.net.",
   "naplex-study-plan-8-weeks": "NABP. Take the NAPLEX exam, nabp.pharmacy. NABP. NAPLEX Content Outline, effective for exams beginning May 1, 2025, nabp.pharmacy.",
   "usmle-step-1-study-schedule": "USMLE. Step 1 exam content and format, usmle.org/step-exams/step-1. USMLE. Examination results and scoring, usmle.org.",
@@ -1159,7 +1189,8 @@ RELATED = {
     "how-to-pace-yourself-on-a-timed-exam": [("Exam length compared, 12 exams", "/guides/exam-length-time-per-question/"), ("Test time calculator", "/tools/test-time-calculator/"), ("Exam formats at a glance", "/exam-facts/"), ("How long to study for each exam", "/guides/how-long-to-study-for-exams/"), ("All free exam study plans", "/study-plan/")],
     "gmat-study-plan-8-weeks": [("GMAT study plan generator", "/study-plan/gmat/"), ("How long to study for each exam", "/guides/how-long-to-study-for-exams/"), ("GMAT 8-week printable planner", "/planners/")],
     "dat-study-schedule-10-weeks": [("DAT study plan generator", "/study-plan/dat/"), ("How long to study for each exam", "/guides/how-long-to-study-for-exams/"), ("DAT 10-week printable planner", "/planners/")],
-    "pance-study-plan-8-weeks": [("PANCE study plan generator", "/study-plan/pance/"), ("How long to study for each exam", "/guides/how-long-to-study-for-exams/"), ("PANCE 8-week printable planner", "/planners/")],
+    "pance-study-plan-4-weeks": [("PANCE study plan generator", "/study-plan/pance/"), ("8-week PANCE study plan", "/guides/pance-study-plan-8-weeks/"), ("PANCE 8-week printable planner", "/planners/pance-8-week-planner/")],
+    "pance-study-plan-8-weeks": [("4-week PANCE study plan", "/guides/pance-study-plan-4-weeks/"), ("PANCE study plan generator", "/study-plan/pance/"), ("How long to study for each exam", "/guides/how-long-to-study-for-exams/"), ("PANCE 8-week printable planner", "/planners/")],
     "naplex-study-plan-8-weeks": [("NAPLEX study plan generator", "/study-plan/naplex/"), ("How long to study for each exam", "/guides/how-long-to-study-for-exams/"), ("NAPLEX 8-week printable planner", "/planners/"), ("How long is the NAPLEX exam", "/guides/how-long-is-the-naplex-exam/")],
     "usmle-step-1-study-schedule": [("Best study planner for nursing and medical students", "/guides/best-study-planner-for-nursing-and-medical-students/"), ("USMLE Step 1 study plan generator", "/study-plan/usmle-step-1/"), ("How long to study for each exam", "/guides/how-long-to-study-for-exams/"), ("USMLE Step 1 8-week printable planner", "/planners/"), ("USMLE Step 1 study calendar", "/guides/usmle-step-1-study-calendar/")],
     "lsat-study-schedule-12-weeks": [("LSAT study plan generator", "/study-plan/lsat/"), ("How long to study for each exam", "/guides/how-long-to-study-for-exams/"), ("LSAT 12-week printable planner", "/planners/"), ("LSAT study calendar", "/guides/lsat-study-calendar/")],
