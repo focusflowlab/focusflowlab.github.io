@@ -549,8 +549,8 @@ GUIDES = [
          ("The last days", """<p>Keep the last two days light: your error log and a short set, no new topics. Plan your break budget across the five blocks before test day, bring valid ID as NCCPA and your test centre require, and sleep.</p>"""),
        ]),
   dict(slug="pance-study-plan-8-weeks", tag="Exam plans", date="2026-11-02",
-       title="PANCE Study Plan: 8 Weeks by Organ System",
-       h1="An 8-week PANCE study plan",
+       title="8 Week PANCE Study Plan: A Schedule by Organ System",
+       h1="An 8 week PANCE study plan and schedule",
        desc="An 8-week PANCE study plan built on the NCCPA blueprint: the 300-question format, how organ systems are weighted, weekly focus and practice exams.",
        lead="The PANCE is five hours and 300 questions. Here is an 8-week plan weighted to the NCCPA blueprint.",
        card="An 8-week PANCE plan weighted to the NCCPA blueprint.",
@@ -1030,6 +1030,31 @@ GUIDES = [
 </ul>
 <p>The general method is in <a href="/guides/study-calendar-for-an-exam/">how to make a study calendar for an exam</a>.</p>"""),
        ]),
+  dict(slug="how-many-hours-a-day-to-study-for-the-mcat", tag="Exam plans", signup="mcat", date="2026-11-30",
+       title="How Many Hours a Day Should You Study for the MCAT?",
+       h1="How many hours a day should you study for the MCAT?",
+       desc="How many hours a day to study for the MCAT: total hours divided by weeks left and study days, with a worked table for 2 to 6 months.",
+       lead="Hours a day = total hours ÷ weeks left ÷ study days a week. Here is the table.",
+       card="Hours a day for the MCAT, worked out from your weeks left.",
+       kit="The free Study Focus Kit has printable worksheets for phone distractions, notes and long study days.",
+       sections=[
+         ("The short answer", """<p>Most plans land between 2 and 10 hours a day. The number depends on three things: how many total hours you need, how many weeks you have, and how many days a week you study.</p>
+<p><strong>Hours a day = total hours ÷ weeks until your test ÷ study days a week.</strong></p>
+<p>For total hours, we use a rough planning range of 300 to 500 hours. That is our own range, not an AAMC figure. Your diagnostic practice exam tells you where in it you sit: plan nearer 500 if you are far from your target score.</p>"""),
+         ("Hours a day: worked table", """<p>Our arithmetic, at 6 study days a week, rounded to the nearest half hour.</p>
+<div class="table-scroll"><table class="mini-table">
+<caption>MCAT hours a day by weeks left and total hours</caption>
+<thead><tr><th scope="col">Weeks left</th><th scope="col">300 hours</th><th scope="col">400 hours</th><th scope="col">500 hours</th></tr></thead>
+<tbody>
+<tr><th scope="row">8 (2 months)</th><td>6 h</td><td>8.5 h</td><td>10.5 h</td></tr>
+<tr><th scope="row">12 (3 months)</th><td>4 h</td><td>5.5 h</td><td>7 h</td></tr>
+<tr><th scope="row">16 (4 months)</th><td>3 h</td><td>4 h</td><td>5 h</td></tr>
+<tr><th scope="row">24 (6 months)</th><td>2 h</td><td>3 h</td><td>3.5 h</td></tr>
+</tbody></table></div>
+<p>At 5 study days a week, multiply by 1.2. Above about 8 hours a day, add weeks instead of hours: long days tend to turn into rereading.</p>"""),
+         ("What the hours are for", """<p>The AAMC describes the MCAT as four sections: Chemical and Physical Foundations, Critical Analysis and Reasoning Skills (CARS), Biological and Biochemical Foundations, and Psychological, Social and Biological Foundations. With breaks, test day is about 7.5 hours. Split your daily hours between content review, practice questions and CARS passages, and later keep a day every week or two for a full-length practice exam and its review.</p>"""),
+         ("Turn it into a schedule", """<p>The free <a href="/study-plan/mcat/">MCAT study schedule generator</a> takes your test date and daily hours and lays out every day, with CARS each week and practice exams in place. For any exam, the <a href="/tools/study-schedule-maker/">study schedule maker</a> does the same. For a ready-made version, see the <a href="/guides/mcat-study-schedule-3-months/">3-month MCAT study schedule</a>.</p>"""),
+       ]),
   dict(slug="exam-length-time-per-question", tag="Exam plans", date="2026-11-25",
        title="Exam Length and Time per Question: 12 Exams Compared",
        h1="Exam length and time per question: 12 exams compared",
@@ -1104,6 +1129,7 @@ GUIDES = [
 ]
 
 REFS = {
+  "how-many-hours-a-day-to-study-for-the-mcat": "AAMC. What’s on the MCAT exam, students-residents.aamc.org. The 300 to 500 hour range and the hours a day are our own planning arithmetic.",
   "best-study-planner-for-nursing-and-medical-students": "Tool descriptions are summarised from each product's own site (apps.ankiweb.net, notion.com, todoist.com, mystudylife.com, amboss.com). Features and pricing change; check each site. Hours are our own arithmetic. The review gaps are a rule of thumb, not an official schedule.",
   "exam-length-time-per-question": "NCSBN, NCLEX candidate bulletin, ncsbn.org. ATI, TEAS exam details, atitesting.com. AAMC, what is on the MCAT exam, aamc.org. NCCPA, PANCE blueprint, nccpa.net. NABP, take the NAPLEX, nabp.pharmacy. ETS, GRE General Test structure, ets.org/gre. GMAC, GMAT exam structure, mba.com. LSAC, LSAT FAQs, lsac.org. AICPA, what is tested on the CPA Exam and CPA Exam scoring, aicpa-cima.com. Minutes per question and questions per hour are our own arithmetic, not official figures.",
   "best-exam-study-planner-tools": "Tool descriptions are summarised from each product's own site (apps.ankiweb.net, notion.com, todoist.com, mystudylife.com, amboss.com). Features and pricing change; check each site.",
@@ -1168,6 +1194,7 @@ def nice_date(iso):
     return f"{int(iso[8:10])} {MONTHS[int(iso[5:7]) - 1]} {iso[:4]}"
 
 RELATED = {
+    "how-many-hours-a-day-to-study-for-the-mcat": [("MCAT study plan generator", "/study-plan/mcat/"), ("A 3-month MCAT study schedule", "/guides/mcat-study-schedule-3-months/"), ("Study schedule maker", "/tools/study-schedule-maker/"), ("MCAT 16-week printable planner", "/planners/mcat-16-week-planner/")],
     "best-study-planner-for-nursing-and-medical-students": [("Best exam study planner tools", "/guides/best-exam-study-planner-tools/"), ("NCLEX-RN study plan generator", "/study-plan/nclex/"), ("USMLE Step 1 study plan generator", "/study-plan/usmle-step-1/"), ("Spaced review calendar", "/tools/spaced-review/"), ("Printable planners", "/planners/")],
     "spaced-repetition-schedule": [("Spaced repetition calculator", "/guides/spaced-repetition-calculator/"), ("Spaced review calendar", "/tools/spaced-review/"), ("Flashcards", "/tools/flashcards/")],
     "spaced-repetition-calculator": [("Spaced review calendar", "/tools/spaced-review/"), ("Spaced repetition schedule", "/guides/spaced-repetition-schedule/"), ("Flashcards", "/tools/flashcards/")],
@@ -1199,8 +1226,8 @@ RELATED = {
     "how-to-study-for-the-teas": [("TEAS study plan generator", "/study-plan/teas/"), ("How to study for the NCLEX", "/guides/how-to-study-for-the-nclex/"), ("Printable planners", "/planners/")],
     "cpa-study-schedule": [("CPA FAR plan generator", "/study-plan/cpa-far/"), ("CPA AUD plan generator", "/study-plan/cpa-aud/"), ("CPA REG plan generator", "/study-plan/cpa-reg/"), ("CPA FAR 10-week printable planner", "/planners/")],
     "how-long-to-study-for-exams": [("All free exam study plans", "/study-plan/"), ("Exam formats at a glance", "/exam-facts/"), ("How to pace a timed exam", "/guides/how-to-pace-yourself-on-a-timed-exam/"), ("How to create a study schedule", "/guides/how-to-create-a-study-schedule/"), ("Exam countdown calculator", "/tools/exam-countdown/"), ("Printable planners", "/planners/")],
-    "mcat-error-log-template": [("MCAT study plan generator", "/study-plan/mcat/"), ("A 3-month MCAT study schedule", "/guides/mcat-study-schedule-3-months/"), ("MCAT 16-week printable planner", "/planners/")],
-    "mcat-study-schedule-3-months": [("Best study planner for nursing and medical students", "/guides/best-study-planner-for-nursing-and-medical-students/"), ("MCAT study plan generator", "/study-plan/mcat/"), ("How long to study for each exam", "/guides/how-long-to-study-for-exams/"), ("MCAT 16-week printable planner", "/planners/")],
+    "mcat-error-log-template": [("MCAT study plan generator", "/study-plan/mcat/"), ("How many hours a day to study for the MCAT", "/guides/how-many-hours-a-day-to-study-for-the-mcat/"), ("A 3-month MCAT study schedule", "/guides/mcat-study-schedule-3-months/"), ("MCAT 16-week printable planner", "/planners/")],
+    "mcat-study-schedule-3-months": [("How many hours a day to study for the MCAT", "/guides/how-many-hours-a-day-to-study-for-the-mcat/"), ("Best study planner for nursing and medical students", "/guides/best-study-planner-for-nursing-and-medical-students/"), ("MCAT study plan generator", "/study-plan/mcat/"), ("How long to study for each exam", "/guides/how-long-to-study-for-exams/"), ("MCAT 16-week printable planner", "/planners/")],
 }
 
 def related_block(slug):

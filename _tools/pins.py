@@ -108,6 +108,8 @@ PINS = [
        title="Exam Length and Time per Question: 12 Exams Compared", desc="Questions, time allowed and minutes per question for NCLEX, MCAT, PANCE, NAPLEX, GRE, GMAT and more, from the official sources."),
   dict(slug="nursing-med-planner", board="Study Tips and Focus", headline="Planner for nursing and med students", line="Schedule, review, practice.", kind="steps", data=["Schedule: dated, back from exam day", "Review: spaced, not rereading", "Practice: a question bank", "Log every miss"], link="/guides/best-study-planner-for-nursing-and-medical-students/",
        title="Best Study Planner for Nursing and Medical Students", desc="What nursing and medical students need from a planner, and which tool covers the schedule, the review and the practice questions."),
+  dict(slug="mcat-hours-a-day", board="Exam Study Plans", headline="How many hours a day for the MCAT?", line="Total hours ÷ weeks ÷ study days.", kind="stats", data=[("400", "hours"), ("12", "weeks"), ("5.5", "hours a day")], link="/guides/how-many-hours-a-day-to-study-for-the-mcat/",
+       title="How Many Hours a Day Should You Study for the MCAT?", desc="Total hours divided by weeks left and study days a week, with a worked table for 2 to 6 months of MCAT prep."),
 ]
 
 CSS = """

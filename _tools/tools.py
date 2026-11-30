@@ -21,6 +21,27 @@ def app_ld(name, path, desc):
     return {"@type": "WebApplication", "name": name, "url": SITE + path, "description": desc, "applicationCategory": "EducationalApplication",
             "operatingSystem": "Any", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": ORG}
 
+def _pq(mins, n):
+    s = round(mins * 60 / n)
+    return f"{s // 60} min {s % 60:02d} s" if s >= 60 else f"{s} s"
+
+_COUNTS, _TIMES = (20, 25, 30, 40, 50, 60, 75, 100), (30, 45, 60, 90, 120)
+assert _pq(60, 50) == "1 min 12 s" and _pq(30, 100) == "18 s"
+PER_Q_TABLE = ('''
+          <h2 id="per-question">How long should a test take per question?</h2>
+          <p>Time per question for common test lengths, with no time kept for review. This is our own arithmetic (time divided by questions), not a rule from any exam.</p>
+          <div class="table-scroll"><table class="mini-table">
+            <caption>Time per question by test length</caption>
+            <thead><tr><th scope="col">Questions</th>''' + "".join(f'<th scope="col">{t} min test</th>' for t in _TIMES) + "</tr></thead>\n            <tbody>\n" +
+  "\n".join(f'            <tr><th scope="row">{n}</th>' + "".join(f"<td>{_pq(t, n)}</td>" for t in _TIMES) + "</tr>" for n in _COUNTS) + '''
+            </tbody></table></div>
+          <h3>How long should a 30 question test take?</h3>
+          <p>In 30 minutes that is 1 minute per question; in 45 minutes, 1 min 30 s; in 60 minutes, 2 minutes.</p>
+          <h3>How long should a 50 question test take?</h3>
+          <p>In 60 minutes, 1 min 12 s per question; in 90 minutes, 1 min 48 s. If you keep 10% of an hour for review, you have about 1 min 05 s each.</p>
+          <h3>How long should a 100 question test take?</h3>
+          <p>In 120 minutes, 1 min 12 s per question; in 90 minutes, 54 s. For long tests, check your pace at the quarter, half and three-quarter marks.</p>''')
+
 TOOLS = [
   dict(slug="focus-timer", name="Focus timer", tag="Focus",
        title="Pomodoro Timer for Studying: Free Online Focus Timer",
@@ -129,10 +150,13 @@ TOOLS = [
             <li><strong>Averages are not limits.</strong> Some questions take 30 seconds and some take three minutes. Move on from the ones that stall you.</li>
             <li><strong>Practise with a clock.</strong> Do timed practice sets at this pace before test day so it feels normal.</li>
             <li><strong>Check the official rules.</strong> Your exam may have timed sections, breaks or a different number of scored questions. Use the numbers from the exam owner.</li>
-          </ul>""",
+          </ul>""" + PER_Q_TABLE,
        faq=[("How is minutes per question worked out?", "Total time minus the review time you keep, divided by the number of questions."),
             ("Does this work for any exam?", "Yes, for any test with one time limit. For tests with separate timed sections, run it once per section."),
-            ("Is anything saved?", "Only your last numbers, in this browser. Nothing is sent anywhere.")],
+            ("Is anything saved?", "Only your last numbers, in this browser. Nothing is sent anywhere."),
+            ("How long should a 50 question test take?", "That depends on the time you are given. In 60 minutes it is 1 minute 12 seconds per question; in 90 minutes, 1 minute 48 seconds."),
+            ("How long should a 30 question test take?", "In 30 minutes, 1 minute per question; in 45 minutes, 1 minute 30 seconds; in 60 minutes, 2 minutes."),
+            ("How many seconds per question is good?", "Divide your seconds by your questions: 60 minutes for 60 questions is 60 seconds each. Keep 5 to 15 percent back if you want time to review flagged questions.")],
        script="test-time.js"),
   dict(slug="spaced-review", name="Spaced review calendar", tag="Memory",
        title="Spaced Repetition Calendar: Free Review Schedule Maker",
