@@ -507,8 +507,8 @@ EXAMS = [
   {
     "slug": "gmat",
     "short": "GMAT",
-    "title": "GMAT Study Plan Generator: Free Weekly GMAT Schedule",
-    "desc": "Put in your GMAT test date and study hours. Get a week-by-week plan across Quantitative Reasoning, Verbal Reasoning and Data Insights, with practice exams built in.",
+    "title": "GMAT Planner: Free Week-by-Week GMAT Study Plan",
+    "desc": "A free GMAT planner: put in your test date and study hours and get a week-by-week plan across Quantitative Reasoning, Verbal Reasoning and Data Insights, with practice exams built in.",
     "og_title": "GMAT study plan generator",
     "h1": "Your GMAT study plan, week by week.",
     "lead": "Put in your test date and the hours you have. You get a plan across all three GMAT sections, with practice exams in the second half.",
