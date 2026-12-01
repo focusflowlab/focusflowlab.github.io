@@ -1,6 +1,6 @@
 """Generate /guides/ pages.  Run: cd _tools && python guides.py && cd .. && python _tools/build.py"""
 import pathlib, re
-from common import shell, crumbs, ORG, SITE, TRACKER_FORM, KIT_FORM
+from common import shell, crumbs, ORG, SITE, TRACKER_FORM, KIT_FORM, TRACKERS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLISHED = "2026-10-26"
@@ -1128,6 +1128,101 @@ GUIDES = [
        ]),
 ]
 
+# "Fell behind?" guides: one shape, exam-specific numbers and official rules.
+def _behind(ex, name, sp, signup, plan, done_at, rules, rules_src, signs, focus, related_guide):
+    total, weeks, days = plan            # planned hours, weeks, study days a week
+    wk, done = done_at                   # week reached, hours actually done
+    planned_now = round(total * wk / weeks)
+    left_h, left_w = total - done, weeks - wk
+    per_day = left_h / left_w / days
+    was = total / weeks / days
+    return dict(slug=f"behind-on-{ex}-study-schedule", tag="Exam plans", signup=signup, date="2026-12-01",
+       title=f"Fell Behind on Your {name} Study Schedule? How to Catch Up",
+       h1=f"Fell behind on your {name} study schedule?",
+       desc=f"Behind on {name} prep? Triage the weeks left, work out the hours a day to catch up, and check the official {name} reschedule rules and fees before you move your date.",
+       lead=f"Count the hours you still need, divide by the days left, and if the answer is more than you can really study, move the date before the fee goes up.",
+       card=f"Behind on {name} prep: catch-up maths and the official reschedule rules.",
+       kit="",
+       sections=[
+         ("The short answer", f"""<p>Being behind is normal. Do three things today: list what is left, work out the hours a day it now takes, and compare that with the hours you can really study. If the gap is small, cut and reorder. If it is large, check the <a href="#official-{slug(name)}-reschedule-rules-and-fees">official reschedule rules</a> and move the date while it is still cheap.</p>"""),
+         ("Triage the weeks you have left", f"""<ol>
+<li><strong>List what is left.</strong> Every topic you have not covered, and every practice exam you planned but have not taken.</li>
+<li><strong>Mark each one.</strong> High weight on the exam and weak for you: keep. Low weight or already solid: cut to a quick review or drop.</li>
+<li><strong>Protect practice.</strong> {focus}</li>
+<li><strong>Rebuild the calendar from today,</strong> not from the day you fell behind. The free <a href="/study-plan/{sp}/">{name} study plan generator</a> lays out the days from your test date and the hours you enter.</li>
+</ol>"""),
+         ("The catch-up maths", f"""<p><strong>Hours a day = hours still needed ÷ weeks left ÷ study days a week.</strong></p>
+<p>A worked example, our own arithmetic, not an official figure: you planned {total} hours over {weeks} weeks at {days} days a week, about {was:.1f} hours a day. At the end of week {wk} you should have {planned_now} hours done, but you have {done}. That leaves {left_h} hours over {left_w} weeks: {left_h} ÷ {left_w} ÷ {days} = <strong>{per_day:.1f} hours a day</strong>.</p>
+<div class="table-scroll"><table class="mini-table">
+<caption>Hours a day to catch up, by hours left and weeks left (our arithmetic, {days} study days a week)</caption>
+<thead><tr><th scope="col">Hours still needed</th>{"".join(f'<th scope="col">{w} weeks left</th>' for w in (left_w - 1, left_w, left_w + 2))}</tr></thead>
+<tbody>
+{"".join(f'<tr><th scope="row">{h}</th>' + "".join(f"<td>{h / w / days:.1f} h</td>" for w in (left_w - 1, left_w, left_w + 2)) + "</tr>" for h in (left_h - 40, left_h, left_h + 40))}
+</tbody></table></div>
+<p>If the number is more than you can keep up for weeks, you have two levers: cut low-value topics to shrink the hours, or add weeks to spread them. Long days beyond about 8 hours tend to turn into rereading, so adding weeks is often the better trade.</p>"""),
+         ("Signs it is time to reschedule", "<ul>\n" + "\n".join(f"<li>{s}</li>" for s in signs) + "\n</ul>"),
+         (f"Official {name} reschedule rules and fees", rules + f'\n<p>Source: {rules_src}. Rules and fees change; check the page before you act.</p>'),
+         ("Rebuild the plan", f"""<p>Enter your current or new test date in the <a href="/study-plan/{sp}/">{name} study plan generator</a> and it rebuilds the day-by-day plan from today. For the hours side, see <a href="{related_guide[1]}">{related_guide[0]}</a>. The <a href="/tools/exam-countdown/">exam countdown</a> shows the days left at a glance.</p>"""),
+       ])
+
+GUIDES += [
+  _behind("mcat", "MCAT", "mcat", "mcat", (400, 12, 6), (6, 140),
+    """<ul>
+<li>Rescheduling fee for the 2027 testing year: <span class="fee">$55</span> if 60 or more days before your exam, <span class="fee">$110</span> at 30 to 59 days, <span class="fee">$210</span> at 10 to 29 days.</li>
+<li>Cancelling refunds <span class="fee">$180</span> at 30 or more days before, and nothing at 10 to 29 days.</li>
+<li>No changes at all less than 10 days before the exam. Deadlines end at 11:59 p.m. local test-centre time.</li>
+<li>With the Fee Assistance Program, rescheduling costs <span class="fee">$25</span>, <span class="fee">$45</span> or <span class="fee">$85</span> for the same windows.</li>
+</ul>""", '<a href="https://students-residents.aamc.org/register-mcat-exam/mcat-scheduling-fees">AAMC, MCAT scheduling fees</a>',
+    ["Your last two full-length practice exams are well below your target and not rising.",
+     "The catch-up maths needs more than about 8 hours a day for several weeks.",
+     "You have not started full-length practice exams with 4 weeks to go.",
+     'Your exam is 60 or more days away: moving now costs the least (<span class="fee">$55</span> in the 2027 testing year).'],
+    "Keep CARS passages every week and keep your full-length practice exams; cut content review first, not practice.",
+    ("how many hours a day to study for the MCAT", "/guides/how-many-hours-a-day-to-study-for-the-mcat/")),
+  _behind("nclex", "NCLEX", "nclex", "nclex", (180, 6, 6), (3, 60),
+    """<ul>
+<li>Reschedule on the Pearson VUE NCLEX website or by phone with NCLEX Candidate Services at least 24 hours before your appointment. For a Saturday, Sunday or Monday appointment, change it by the Friday before.</li>
+<li>A voicemail does not count as notice.</li>
+<li>If you miss the deadline or do not show up, you lose the exam fee, your Authorization to Test (ATT) is invalidated, and you must register and pay again. The non-attendance is reported to your nursing regulatory body.</li>
+<li>The registration fee for US licensure is <span class="fee">$200</span>, rising to <span class="fee">$350</span> from 1 February 2027.</li>
+<li>Your new date must fall before your ATT expires; the ATT dates are set by your nursing regulatory body.</li>
+</ul>""", '<a href="https://www.nclex.com/scheduling.page">NCSBN, NCLEX scheduling</a> and <a href="https://www.nclex.com/fees-payment.page">NCLEX fees and payment</a>',
+    ["Your question bank scores have stayed flat for two weeks or more.",
+     "Whole client needs categories are still untouched with 2 weeks to go.",
+     "The catch-up maths needs more than about 8 hours a day.",
+     "Your ATT has time left: moving the date at least 24 hours ahead keeps your fee; missing it does not."],
+    "Keep daily question bank blocks in every client needs category, with rationales read, even on content days.",
+    ("how to study for the NCLEX", "/guides/how-to-study-for-the-nclex/")),
+  _behind("usmle-step-1", "USMLE Step 1", "usmle-step-1", "usmle-step-1", (320, 8, 6), (4, 120),
+    """<ul>
+<li>Reschedule on the Prometric website. Your new date must fall inside your eligibility period.</li>
+<li>Prometric fees for Step 1 from 1 July 2026, by the day you make the change: no fee at 46 or more days before your test, <span class="fee">$35</span> at 31 to 45 days, <span class="fee">$100</span> at 6 to 30 days, <span class="fee">$158</span> at 5 or fewer days.</li>
+<li>If you cannot test within your eligibility period, you can ask once for a contiguous three-month extension. A fee applies, and the request must arrive no later than 25 days after your original period ends.</li>
+<li>If you do not test in either period, you need a new application and fee.</li>
+<li>Only exams you take show on your USMLE transcript.</li>
+</ul>""", '<a href="https://www.usmle.org/reschedule-exam">USMLE, reschedule an exam</a> and <a href="https://www.usmle.org/common-questions">USMLE common questions</a>',
+    ["Your practice exam results are not yet where you and your school want them, with under 3 weeks left.",
+     "Organ systems are still untouched in dedicated time.",
+     "The catch-up maths needs more than about 9 hours a day.",
+     "Your test is 46 or more days away: a change now has no Prometric fee."],
+    "Keep your question bank blocks daily and your practice exams on the calendar; trim rereading first.",
+    ("the USMLE Step 1 study schedule", "/guides/usmle-step-1-study-schedule/")),
+  _behind("cpa", "CPA Exam", "cpa-far", "cpa-far", (150, 10, 5), (5, 50),
+    """<ul>
+<li>Rescheduling fees paid to Prometric, per section: none at 60 or more days before your appointment, <span class="fee">$30</span> at 31 to 60 days, <span class="fee">$60</span> at 5 to 30 days, and a higher fee under 5 days.</li>
+<li>You cannot move an appointment to a date within 5 days of the day you make the change, and the new date must be before your Notice to Schedule (NTS) expires.</li>
+<li>Cancelling does not change your NTS expiration date. Cancelling without rescheduling gives no refund of the exam fee.</li>
+<li>If you do not cancel and do not show up, you are a no-show, you lose the exam fees, and you must reapply and pay again.</li>
+<li>Your credit window for passed sections is set by your jurisdiction (30 or 36 months, depending on the board), so check yours before moving a section late.</li>
+</ul>""", '<a href="https://nasba.org/candidate-guide/">NASBA, CPA Exam Candidate Guide</a>',
+    ["Your practice scores on a section are well below passing, with under 3 weeks left.",
+     "Simulations are still untouched with 2 weeks to go.",
+     "The catch-up maths needs more than you can study around work for several weeks.",
+     "Your appointment is 60 or more days away: a change now costs nothing at Prometric, as long as it stays before your NTS expires."],
+    "Keep multiple choice and simulation practice every week; cut rereading lecture notes first.",
+    ("the CPA study schedule", "/guides/cpa-study-schedule/")),
+]
+
 REFS = {
   "how-many-hours-a-day-to-study-for-the-mcat": "AAMC. What’s on the MCAT exam, students-residents.aamc.org. The 300 to 500 hour range and the hours a day are our own planning arithmetic.",
   "best-study-planner-for-nursing-and-medical-students": "Tool descriptions are summarised from each product's own site (apps.ankiweb.net, notion.com, todoist.com, mystudylife.com, amboss.com). Features and pricing change; check each site. Hours are our own arithmetic. The review gaps are a rule of thumb, not an official schedule.",
@@ -1230,6 +1325,30 @@ RELATED = {
     "mcat-study-schedule-3-months": [("How many hours a day to study for the MCAT", "/guides/how-many-hours-a-day-to-study-for-the-mcat/"), ("Best study planner for nursing and medical students", "/guides/best-study-planner-for-nursing-and-medical-students/"), ("MCAT study plan generator", "/study-plan/mcat/"), ("How long to study for each exam", "/guides/how-long-to-study-for-exams/"), ("MCAT 16-week printable planner", "/planners/")],
 }
 
+NOTE = " The catch-up hours, tables and reschedule signs are our own arithmetic and planning advice, not official figures. FocusFlow Lab is not affiliated with the exam owner."
+REFS.update({
+  "behind-on-mcat-study-schedule": "AAMC. MCAT scheduling fees, students-residents.aamc.org (2027 testing year)." + NOTE,
+  "behind-on-nclex-study-schedule": "NCSBN. NCLEX scheduling and NCLEX fees and payment, nclex.com." + NOTE,
+  "behind-on-usmle-step-1-study-schedule": "USMLE. Reschedule an exam and common questions, usmle.org (fees from 1 July 2026)." + NOTE,
+  "behind-on-cpa-study-schedule": "NASBA. CPA Exam Candidate Guide, nasba.org/candidate-guide." + NOTE,
+})
+RELATED.update({
+  "behind-on-mcat-study-schedule": [("MCAT study plan generator", "/study-plan/mcat/"), ("How many hours a day to study for the MCAT", "/guides/how-many-hours-a-day-to-study-for-the-mcat/"), ("A 3-month MCAT study schedule", "/guides/mcat-study-schedule-3-months/"), ("MCAT error log template", "/guides/mcat-error-log-template/")],
+  "behind-on-nclex-study-schedule": [("NCLEX-RN study plan generator", "/study-plan/nclex/"), ("How to study for the NCLEX", "/guides/how-to-study-for-the-nclex/"), ("Free NCLEX study plan (PDF)", "/guides/nclex-study-plan-pdf-free/"), ("NCLEX-PN study plan generator", "/study-plan/nclex-pn/")],
+  "behind-on-usmle-step-1-study-schedule": [("USMLE Step 1 study plan generator", "/study-plan/usmle-step-1/"), ("USMLE Step 1 study schedule", "/guides/usmle-step-1-study-schedule/"), ("USMLE Step 1 study calendar", "/guides/usmle-step-1-study-calendar/")],
+  "behind-on-cpa-study-schedule": [("CPA FAR plan generator", "/study-plan/cpa-far/"), ("CPA AUD plan generator", "/study-plan/cpa-aud/"), ("CPA REG plan generator", "/study-plan/cpa-reg/"), ("CPA study schedule", "/guides/cpa-study-schedule/"), ("How to study while working full time", "/guides/how-to-study-while-working-full-time/")],
+})
+RELATED["mcat-study-schedule-3-months"].append(("Fell behind on your MCAT schedule?", "/guides/behind-on-mcat-study-schedule/"))
+RELATED["how-to-study-for-the-nclex"].append(("Fell behind on your NCLEX schedule?", "/guides/behind-on-nclex-study-schedule/"))
+RELATED["usmle-step-1-study-schedule"].append(("Fell behind on your USMLE Step 1 schedule?", "/guides/behind-on-usmle-step-1-study-schedule/"))
+RELATED["cpa-study-schedule"].append(("Fell behind on your CPA Exam schedule?", "/guides/behind-on-cpa-study-schedule/"))
+
+def exam_of(s):
+    """Exam tracker key named in a guide slug, so exam guides offer that exam's free tracker."""
+    s = f"-{s}-".replace("-ati-teas-", "-teas-").replace("-cpa-", "-cpa-far-")  # shortcut: generic CPA guides get the FAR tracker
+    return next((k for k in sorted(TRACKERS, key=len, reverse=True) if f"-{k}-" in s), None)
+assert exam_of("how-to-study-for-the-nclex-pn") == "nclex-pn" and exam_of("gre-study-plan-8-weeks") == "gre" and exam_of("does-cramming-work") is None and exam_of("cpa-study-schedule") == "cpa-far"
+
 def related_block(slug):
     if slug not in RELATED:
         return ""
@@ -1271,7 +1390,7 @@ def guide_page(g):
 {secs}
 {watch}
 {related_block(g["slug"])}
-{TRACKER_FORM(g["signup"]) if g.get("signup") else KIT_FORM()}
+{TRACKER_FORM(g.get("signup") or exam_of(g["slug"])) if (g.get("signup") or exam_of(g["slug"])) else KIT_FORM()}
         <p class="refs"><strong>{"Sources" if "<br>" in REFS[g['slug']] else "Source"}:</strong> {REFS[g['slug']]}</p>
         </article>
       </div>

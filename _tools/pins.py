@@ -110,6 +110,14 @@ PINS = [
        title="Best Study Planner for Nursing and Medical Students", desc="What nursing and medical students need from a planner, and which tool covers the schedule, the review and the practice questions."),
   dict(slug="mcat-hours-a-day", board="Exam Study Plans", headline="How many hours a day for the MCAT?", line="Total hours ÷ weeks ÷ study days.", kind="stats", data=[("400", "hours"), ("12", "weeks"), ("5.5", "hours a day")], link="/guides/how-many-hours-a-day-to-study-for-the-mcat/",
        title="How Many Hours a Day Should You Study for the MCAT?", desc="Total hours divided by weeks left and study days a week, with a worked table for 2 to 6 months of MCAT prep."),
+  dict(slug="behind-mcat", board="Exam Study Plans", headline="Behind on MCAT prep?", line="Hours left ÷ weeks ÷ study days.", kind="stats", data=[('260', 'hours left'), ('6', 'weeks'), ('7.2', 'hours a day')], link="/guides/behind-on-mcat-study-schedule/",
+       title="Fell Behind on Your MCAT Study Schedule? How to Catch Up", desc="Triage the weeks left, work out the hours a day to catch up, and check the official MCAT reschedule rules and fees before you move your date."),
+  dict(slug="behind-nclex", board="Exam Study Plans", headline="Behind on NCLEX prep?", line="Hours left ÷ weeks ÷ study days.", kind="stats", data=[('120', 'hours left'), ('3', 'weeks'), ('6.7', 'hours a day')], link="/guides/behind-on-nclex-study-schedule/",
+       title="Fell Behind on Your NCLEX Study Schedule? How to Catch Up", desc="Triage the weeks left, work out the hours a day to catch up, and check the official NCLEX reschedule rules and fees before you move your date."),
+  dict(slug="behind-usmle-step-1", board="Exam Study Plans", headline="Behind on USMLE Step 1 prep?", line="Hours left ÷ weeks ÷ study days.", kind="stats", data=[('200', 'hours left'), ('4', 'weeks'), ('8.3', 'hours a day')], link="/guides/behind-on-usmle-step-1-study-schedule/",
+       title="Fell Behind on Your USMLE Step 1 Study Schedule? How to Catch Up", desc="Triage the weeks left, work out the hours a day to catch up, and check the official USMLE Step 1 reschedule rules and fees before you move your date."),
+  dict(slug="behind-cpa", board="Exam Study Plans", headline="Behind on CPA Exam prep?", line="Hours left ÷ weeks ÷ study days.", kind="stats", data=[('100', 'hours left'), ('5', 'weeks'), ('4', 'hours a day')], link="/guides/behind-on-cpa-study-schedule/",
+       title="Fell Behind on Your CPA Exam Study Schedule? How to Catch Up", desc="Triage the weeks left, work out the hours a day to catch up, and check the official CPA Exam reschedule rules and fees before you move your date."),
 ]
 
 CSS = """
