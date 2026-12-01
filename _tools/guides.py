@@ -1162,7 +1162,8 @@ def _behind(ex, name, sp, signup, plan, done_at, rules, rules_src, signs, focus,
 <p>If the number is more than you can keep up for weeks, you have two levers: cut low-value topics to shrink the hours, or add weeks to spread them. Long days beyond about 8 hours tend to turn into rereading, so adding weeks is often the better trade.</p>"""),
          ("Signs it is time to reschedule", "<ul>\n" + "\n".join(f"<li>{s}</li>" for s in signs) + "\n</ul>"),
          (f"Official {name} reschedule rules and fees", rules + f'\n<p>Source: {rules_src}. Rules and fees change; check the page before you act.</p>'),
-         ("Rebuild the plan", f"""<p>Enter your current or new test date in the <a href="/study-plan/{sp}/">{name} study plan generator</a> and it rebuilds the day-by-day plan from today. For the hours side, see <a href="{related_guide[1]}">{related_guide[0]}</a>. The <a href="/tools/exam-countdown/">exam countdown</a> shows the days left at a glance.</p>"""),
+         ("Rebuild the plan", f"""<p>Enter your current or new test date in the <a href="/study-plan/{sp}/">{name} study plan generator</a> and it rebuilds the day-by-day plan from today. For the hours side, see <a href="{related_guide[1]}">{related_guide[0]}</a>. The <a href="/tools/exam-countdown/">exam countdown</a> shows the days left at a glance.</p>
+<p>To keep on top of it day by day, <a href="/app/?exam={sp}">open the free catch-up app</a>. It gives you today’s study checklist, spreads any missed hours over the days you have left instead of piling them onto tomorrow, and shows the hours a day you now need next to the hours you planned. It works offline, and your plan stays on your device.</p>"""),
        ])
 
 GUIDES += [

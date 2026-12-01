@@ -1,0 +1,14 @@
+{
+  "name": "Exam Catch-Up Plan",
+  "short_name": "Catch-Up",
+  "description": "Today's study checklist, missed work re-spread over the days left, and an on-track meter. Works offline.",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2b8a85",
+  "icons": [
+    { "src": "/assets/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
