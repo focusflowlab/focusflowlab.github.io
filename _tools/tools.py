@@ -731,13 +731,14 @@ def index_page():
       </div>
       <ul class="cards" id="tool-cards">
 {cards}
+        <li><a href="/app/"><span class="card-tag">Planning</span><h2 class="card-name">Exam catch-up plan</h2><span class="card-note">Fell behind? Today’s checklist, missed work re-spread, and an honest on-track meter. Works offline.</span><span class="card-go">Open the app</span></a></li>
         <li><a href="/study-plan/"><span class="card-tag">Planning</span><h2 class="card-name">Exam study plans</h2><span class="card-note">Week-by-week plans for 14 exams, from the NCLEX and MCAT to the GMAT and CPA.</span><span class="card-go">Pick an exam</span></a></li>
       </ul>
       <section class="reading">
         <h2>Which tool do you need?</h2>
         <div class="prose">
           <p><strong>Worried about grades?</strong> The <a href="/tools/weighted-grade-calculator/">weighted grade calculator</a> shows where you stand in a course, the <a href="/tools/final-grade-calculator/">final grade calculator</a> shows what you need on the final, and the <a href="/tools/gpa-calculator/">GPA calculator</a> shows how the semester changes your GPA.</p>
-          <p><strong>Exams coming up?</strong> Start with the <a href="/tools/exam-countdown/">exam countdown</a> to see your real study hours, then share them out with the <a href="/tools/study-schedule-maker/">study schedule maker</a>. For one big exam, use a <a href="/study-plan/">study plan</a> for that exam instead.</p>
+          <p><strong>Exams coming up?</strong> Start with the <a href="/tools/exam-countdown/">exam countdown</a> to see your real study hours, then share them out with the <a href="/tools/study-schedule-maker/">study schedule maker</a>. For one big exam, use a <a href="/study-plan/">study plan</a> for that exam instead, and if you fall behind, the <a href="/app/">exam catch-up plan</a> re-spreads the work.</p>
           <p><strong>Need it to stick?</strong> Make <a href="/tools/flashcards/">flashcards</a>, plan reviews with the <a href="/tools/spaced-review/">spaced review calendar</a>, and get through set reading with the <a href="/tools/reading-planner/">reading planner</a>. Then sit down with the <a href="/tools/focus-timer/">focus timer</a> and do one block at a time.</p>
           <p>Everything you type stays in your browser. Nothing is sent to us.</p>
         </div>

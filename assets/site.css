@@ -1005,3 +1005,25 @@ html { scroll-behavior: smooth; }
 .prose ul.videos li { margin: 0; }
 .prose ul.videos a.video { margin: 0; }
 .prose ul.videos a.video { max-width: none; }
+
+/* Exam catch-up app (/app/) */
+.catchup .cu-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-xs, .5rem); }
+.catchup .cu-days input { width: 100%; min-width: 0; }
+.catchup fieldset { border: 0; padding: 0; margin: var(--space-md, 1rem) 0; min-width: 0; }
+.catchup .cu-topics { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.cu-meter { border: 1px solid var(--color-line, #ddd); border-radius: 12px; padding: 1rem; margin: 1rem 0; }
+.cu-meter p { margin: .4rem 0; }
+.cu-bar { height: .75rem; border-radius: 99px; background: var(--color-line, #e5e5e5); overflow: hidden; }
+.cu-bar span { display: block; height: 100%; background: var(--color-accent); }
+.cu-add .cu-bar span, .cu-cut .cu-bar span { background: oklch(70% 0.14 75); }
+.cu-move .cu-bar span { background: oklch(55% 0.17 25); }
+.cu-blocks { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.cu-block { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; padding: .75rem 1rem; border: 1px solid var(--color-line, #ddd); border-radius: 10px; }
+.cu-block.is-done { background: color-mix(in oklch, var(--color-accent) 12%, transparent); }
+.cu-block.is-done strong { text-decoration: line-through; }
+.cu-ticks { display: flex; gap: .5rem; }
+.cu-ticks [aria-pressed="true"] { background: var(--color-accent-ink); color: #fff; }
+.cu-file { position: relative; cursor: pointer; }
+.cu-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.cu-file:focus-within { outline: 2px solid var(--color-accent-ink); outline-offset: 2px; }
+@media (max-width: 520px) { .catchup .cu-days { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
