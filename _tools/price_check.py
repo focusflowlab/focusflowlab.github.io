@@ -26,7 +26,7 @@ def check(root):
         if f.name in ("prices.py", "price_check.py", "price_sync.py", "make_templates.py"):
             continue
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
-            if re.search(r"\$\d|\"price\":\s*\"[1-9]|\d\.\d\d USD", line):
+            if re.search(r"\$\d|\"price\":\s*\"[1-9]|\d\.\d\d USD", re.sub(r'<span class="fee">[^<]*</span>', "", line)):
                 probs.append(f"{f.relative_to(root).as_posix()}:{n}: literal price in a source, use a [[token]] from prices.py")
 
     # 2. published text
@@ -39,7 +39,8 @@ def check(root):
         rel = f.relative_to(root).as_posix()
         if "[[" in text and "]]" in text and re.search(r"\[\[[A-Za-z-]+\]\]", text):
             probs.append(f"{rel}: unfilled price token {re.search(r'\[\[[A-Za-z-]+\]\]', text).group(0)}")
-        for m in sorted(set(MONEY.findall(text)) - allowed):
+        # official exam fees (not our prices) are marked <span class="fee">; skip only those
+        for m in sorted(set(MONEY.findall(re.sub(r'<span class="fee">[^<]*</span>', "", text))) - allowed):
             line = text[:text.find(m)].count("\n") + 1
             probs.append(f"{rel}:{line}: shows {m}, current prices are {sorted(allowed)}")
         for m in re.finditer(r'"price":\s*"([^"]+)"', text):

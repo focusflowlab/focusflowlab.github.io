@@ -89,7 +89,7 @@ def TRACKER_FORM(exam, indent="        "):
                        f'\n      <input type="hidden" name="fields[exam]" value="{TRACKER_EXAM[exam]}">', indent)
 
 def KIT_FORM(indent="        "):
-    return SIGNUP_FORM("Free Study Focus Kit", "One printable PDF with five worksheets: phone distractions, notes that stick, mental clutter, long study days and covering your syllabus. Enter your email and it arrives in your inbox.",
+    return SIGNUP_FORM("Free Study Focus Kit: 5 printable worksheets", "Stop checking your phone, make notes you remember, clear your head before a session, get through long study days and cover your syllabus on time. One PDF, sent to your inbox.",
                        "Send me the kit", "", indent)
 
 def SIGNUP_FORM(title, text, cta, exam_field, indent):
