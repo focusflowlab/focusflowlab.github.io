@@ -1027,3 +1027,7 @@ html { scroll-behavior: smooth; }
 .cu-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
 .cu-file:focus-within { outline: 2px solid var(--color-accent-ink); outline-offset: 2px; }
 @media (max-width: 520px) { .catchup .cu-days { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Catch-up setup: hours-fit note */
+.catchup .cu-fit { margin: .75rem 0 1rem; }
+.catchup .cu-fit p { margin: 0 0 .5rem; }

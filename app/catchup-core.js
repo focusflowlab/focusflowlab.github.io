@@ -44,7 +44,8 @@
     const capacity = days.reduce((s, x) => s + x.planned, 0);
     const ratio = capacity > 0 ? remaining / capacity : (remaining > 0 ? Infinity : 0);
     const todayPlanned = plannedOn(state, today);
-    const todayTarget = round(todayPlanned * ratio);
+    // Today's list never goes past today's planned hours; any shortfall shows in the meter, not as a longer list.
+    const todayTarget = round(todayPlanned * Math.min(1, ratio));
     const needPerDay = days.length ? remaining / days.length : 0;
     const planPerDay = days.length ? capacity / days.length : 0;
     let level = 'ontrack';
@@ -56,6 +57,18 @@
     return { doneBefore, doneToday, remaining, capacity, ratio, studyDays: days.length, todayPlanned, todayTarget,
       todayLeft: Math.max(0, round(todayTarget - doneToday)), needPerDay, planPerDay, level,
       daysToExam: daysBetween(today, state.examDate) };
+  }
+
+  /**
+   * Weekday hours that fit the goal: each study weekday scaled by the same factor (Mon-Fri if none has hours),
+   * rounded up to the half hour the form uses, at most 14 a day.
+   */
+  function fitHours(state, today) {
+    let hours = state.hours.map((h) => Number(h) || 0);
+    if (!hours.some((h) => h > 0)) hours = [0, 1, 1, 1, 1, 1, 0];
+    const st = status(Object.assign({}, state, { hours }), today);
+    if (!isFinite(st.ratio) || st.ratio <= 0) return hours;
+    return hours.map((h) => (h > 0 ? Math.min(14, Math.ceil(h * st.ratio * 2 - 1e-9) / 2) : 0));
   }
 
   /** Phase by how far through the run-up we are (same three phases as the study plans). */
@@ -116,6 +129,6 @@
       rest: (raw.rest || []).filter((d) => date.test(d)) };
   }
 
-  const api = { key, parse, addDays, daysBetween, hoursDone, plannedOn, status, phase, blocksFor, cleanState };
+  const api = { key, parse, addDays, daysBetween, hoursDone, plannedOn, status, fitHours, phase, blocksFor, cleanState };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.CatchUp = api;
 })(typeof self !== 'undefined' ? self : this);

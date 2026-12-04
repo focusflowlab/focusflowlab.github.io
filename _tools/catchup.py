@@ -72,6 +72,7 @@ body = f"""{crumb_html}
             <div><label for="cu-goal">Total study hours to aim for</label><input type="number" id="cu-goal" name="goal" min="5" max="2000" step="5" inputmode="numeric" aria-describedby="cu-goal-note"></div>
             <p class="muted" id="cu-goal-note"></p>
           </div>
+          <div class="cu-fit" id="cu-fit" aria-live="polite"><p id="cu-fit-text"></p><button class="btn btn-soft" type="button" id="cu-fit-btn" hidden>Fit my hours to the goal</button></div>
           <fieldset class="cu-weak"><legend>Shaky topics, given 50% more time (optional)</legend><div id="cu-topics" class="cu-topics"></div></fieldset>
           <div class="sheet-actions"><button class="btn" type="submit">Save my plan</button> <button class="btn btn-soft" type="button" id="cu-cancel" hidden>Cancel</button></div>
           <p class="error" id="cu-error" role="alert"></p>
@@ -112,7 +113,7 @@ body = f"""{crumb_html}
         <h2>How the catch-up works</h2>
         <div class="prose">
           <ul>
-            <li><strong>Missed work is shared out, not piled on.</strong> Hours you didn’t do are spread over every study day left, in step with the hours you planned for each day. Tomorrow doesn’t get the whole backlog.</li>
+            <li><strong>Missed work is shared out, not piled on.</strong> Hours you didn’t do are spread over every study day left, in step with the hours you planned for each day, and the meter shows the small extra each day now needs. Today’s list never grows past the hours you planned, and tomorrow doesn’t get the whole backlog.</li>
             <li><strong>Half a block counts.</strong> Tick a block half done and half its time is counted.</li>
             <li><strong>Rest days are planned, not failures.</strong> Mark a rest day and the plan simply runs over the other days. The day before your test is always a rest day.</li>
             <li><strong>The meter compares hours.</strong> It shows the hours a day you now need next to the hours a day you planned. Up to 5% over is on track. Up to 25% over, add a little time. Up to 50% over, cut the lowest-value work. More than that, look at moving your test date.</li>

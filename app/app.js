@@ -40,12 +40,47 @@
     $('cu-cancel').hidden = !s;
     $('cu-setup').hidden = false;
     $('cu-today').hidden = true;
-    $('cu-error').textContent = '';
+    fitNote();
   }
   form.exam.addEventListener('change', () => {
     const exam = examOf(form.exam.value);
     form.goal.value = Math.round((exam.min + exam.max) / 2);
     topicBoxes(exam, []);
+    fitNote();
+  });
+  // The plan the form would save, or null while the date isn't usable yet.
+  function draft() {
+    const date = form.examDate.value, t = today();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || C.daysBetween(t, date) < 2 || C.daysBetween(t, date) > 400) return null;
+    const goal = parseFloat(form.goal.value);
+    if (!(goal >= 5 && goal <= 2000)) return null;
+    const keep = state && state.exam === form.exam.value;
+    return { exam: form.exam.value, examDate: date, goal, hours: [...Array(7)].map((_, i) => Math.max(0, parseFloat(form['h' + i].value) || 0)),
+      log: keep ? state.log : {}, rest: keep ? state.rest : [], weak: [] };
+  }
+  // Under the goal: what the goal needs a study day against what the weekday hours give, before saving.
+  function fitNote() {
+    const d = draft(), btn = $('cu-fit-btn');
+    $('cu-error').textContent = '';
+    warned = '';
+    if (!d) { $('cu-fit-text').textContent = 'Pick your test date to see whether your hours fit the goal.'; btn.hidden = true; return; }
+    const st = C.status(d, today());
+    if (!st.studyDays) { $('cu-fit-text').textContent = 'No study days before your test with these hours.'; btn.hidden = !d.hours.every((h) => !h); return; }
+    const fits = st.level === 'ontrack' || st.level === 'done';
+    $('cu-fit-text').innerHTML = `Your hours give <strong>${hrs(st.capacity)}</strong> over ${st.studyDays} study days. ` + (fits
+      ? 'That covers your goal: the plan starts on track.'
+      : `Your goal needs <strong>${hrs(st.needPerDay)} a study day</strong>, but you planned ${hrs(st.planPerDay)}. Raise your hours, lower the goal, or pick a later date.`);
+    btn.hidden = fits;
+  }
+  let warned = '';
+  form.addEventListener('input', (ev) => { if (ev.target.name !== 'weak') fitNote(); });
+  $('cu-fit-btn').addEventListener('click', () => {
+    const d = draft();
+    if (!d) return;
+    C.fitHours(d, today()).forEach((h, i) => { form['h' + i].value = h; });
+    fitNote();
+    if (C.status(Object.assign(d, { hours: C.fitHours(d, today()) }), today()).level !== 'ontrack')
+      $('cu-fit-text').insertAdjacentHTML('beforeend', ' Even 14 hours a day won’t cover it: lower the goal or pick a later date.');
   });
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
@@ -62,6 +97,13 @@
     else if (!hours.some((h) => h > 0)) err = 'Give at least one weekday some study hours.';
     else if (!(goal >= 5 && goal <= 2000)) err = 'The hours goal should be between 5 and 2000.';
     if (err) { $('cu-error').textContent = err; return; }
+    // A plan that starts behind needs a second press, so nobody saves a failing plan by accident.
+    const sig = JSON.stringify([exam.id, date, hours, goal]), st0 = C.status(draft(), t);
+    if (st0.level !== 'ontrack' && st0.level !== 'done' && warned !== sig) {
+      warned = sig;
+      $('cu-error').textContent = `These hours give ${hrs(st0.planPerDay)} a study day but your goal needs ${hrs(st0.needPerDay)}, so the plan would start behind. Use “Fit my hours to the goal”, lower the goal, or press Save again to keep it as it is.`;
+      return;
+    }
     const changedExam = !state || state.exam !== exam.id;
     state = {
       v: 1, exam: exam.id, examDate: date, hours, goal,
@@ -102,6 +144,9 @@
     $('cu-today').hidden = false;
     $('cu-sub').textContent = `${exam.name} in ${st.daysToExam} day${st.daysToExam === 1 ? '' : 's'}. ${hrs(st.doneBefore + st.doneToday)} done of ${hrs(state.goal)}.`;
     meter(st, exam);
+    // A list saved by an older version may be longer than today's hours: rebuild it if nothing is ticked yet.
+    const cur = state.log[t];
+    if (cur && !cur.blocks.some((b) => b.s) && cur.blocks.reduce((a, b) => a + b.h, 0) > st.todayTarget + 0.01) delete state.log[t];
     if (!state.log[t] && st.todayTarget > 0) { state.log[t] = { blocks: C.blocksFor(state, exam.topics, t, st.todayTarget) }; save(); }
     const blocks = (state.log[t] || { blocks: [] }).blocks;
     const phase = { review: 'Content review', practice: 'Practice questions and review', final: 'Final week: light review' }[C.phase(Object.assign({ reviewShare: exam.reviewShare }, state), t)];
@@ -165,6 +210,7 @@
     if (!confirm('Delete your plan and ticks from this device? Save a backup first if you may want them back.')) return;
     localStorage.removeItem(STORE);
     state = null;
+    form.reset(); // back to the default hours, not the last plan's
     openSetup();
   });
 

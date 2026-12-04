@@ -62,5 +62,17 @@ let threw = 0;
 for (const bad of [null, { exam: 'nope' }, base({ examDate: 'x' }), base({ hours: [1] }), base({ goal: -1 })]) { try { C.cleanState(bad, ['x']); } catch (e) { threw++; } }
 check(threw === 5, 'bad backups are refused');
 
+// 10. Today's list never exceeds today's planned hours; the shortfall shows in the meter
+const behind = C.status(base({ goal: 60 }), T);
+check(near(behind.todayTarget, 2) && behind.needPerDay > 2.9, `behind: today capped at 2 h planned (got ${behind.todayTarget}), need ${behind.needPerDay} h shown`);
+const ahead = C.status(base({ goal: 20 }), T);
+check(near(ahead.todayTarget, 1), 'ahead: today shrinks to the share needed');
+// 11. Setup: fitted hours put a too-big goal on track (MCAT-style: 3 h Mon-Fri, 400 h, 60 days)
+const big = base({ examDate: C.addDays(T, 60), hours: [0, 3, 3, 3, 3, 3, 0], goal: 400 });
+check(C.status(big, T).level === 'move', 'default 3 h vs 400 h is flagged before saving');
+const fit = C.fitHours(big, T);
+check(C.status(Object.assign({}, big, { hours: fit }), T).level === 'ontrack' && fit[0] === 0 && fit[1] <= 14, `fitted hours ${fit.join(',')} start on track, days off stay off`);
+check(C.fitHours(base({ hours: [0, 0, 0, 0, 0, 0, 0] }), T)[1] > 0, 'no hours at all: fits Mon-Fri');
+
 console.log(failed ? `${failed} FAILED` : 'ALL PASSED');
 process.exit(failed ? 1 : 0);
