@@ -383,9 +383,15 @@ TOOLS = [
           <h3>Pages a day: some quick examples</h3>
           <div class="table-scroll"><table class="mini-table"><thead><tr><th scope="col">Pages left</th><th scope="col">Reading days</th><th scope="col">Pages a day</th></tr></thead>
           <tbody><tr><td>300</td><td>10</td><td>30</td></tr><tr><td>300</td><td>15</td><td>20</td></tr><tr><td>300</td><td>20</td><td>15</td></tr><tr><td>600</td><td>20</td><td>30</td></tr></tbody></table></div>
-          <p>Count only days you will really read. A 300-page book due in three weeks with five reading days a week is 15 reading days, so 20 pages a day. If the daily number looks too big, start earlier or ask whether every chapter needs a full read. For a textbook, read the headings and summary first, then read the sections that matter most.</p>""",
+          <p>Count only days you will really read. A 300-page book due in three weeks with five reading days a week is 15 reading days, so 20 pages a day. If the daily number looks too big, start earlier or ask whether every chapter needs a full read. For a textbook, read the headings and summary first, then read the sections that matter most.</p>
+          <h3>How many pages can you read in an hour?</h3>
+          <p>About 30 to 55 pages of non-fiction at an average silent reading speed, if you are reading and not studying. A review of 190 studies put that speed at 238 words a minute for adults reading English non-fiction (<a href="https://doi.org/10.1016/j.jml.2019.104047" rel="noopener">Brysbaert, 2019</a>). The page counts below are our own arithmetic from that figure.</p>
+          <div class="table-scroll"><table class="mini-table"><thead><tr><th scope="col">Words on a page</th><th scope="col">Pages an hour</th><th scope="col">100 pages takes about</th></tr></thead>
+          <tbody><tr><td>250</td><td>57</td><td>1 h 45 min</td></tr><tr><td>400</td><td>36</td><td>2 h 50 min</td></tr><tr><td>500</td><td>29</td><td>3 h 30 min</td></tr></tbody></table></div>
+          <p>Textbooks usually go slower, because you stop to work through figures, take notes and recall. To find your own speed, time yourself on ten pages and multiply.</p>""",
        faq=[("How many pages a day should I read?", "Enough to finish by your deadline with a couple of days spare for review. Put in your page count and deadline above and the planner works it out."),
             ("How are pages per day worked out?", "Pages left ÷ reading days before the deadline, rounded up. Review days and rest days aren’t counted as reading days."),
+            ("How many pages can I read in an hour?", "At 238 words a minute, an average silent reading speed for non-fiction, about 57 pages of 250 words or 29 pages of 500 words. Studying a textbook is usually slower."),
             ("Does it count today?", "Yes. The plan starts today and ends the day before your deadline."),
             ("Is my plan saved?", "Yes, in this browser only, so you can come back and update the pages you’ve read.")],
        script="reading-planner.js"),

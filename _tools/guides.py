@@ -90,13 +90,20 @@ GUIDES = [
          ("Review on a schedule", """<p>Come back to each topic a day later, a few days later and a couple of weeks later, recalling first each time. The <a href="/tools/spaced-review/">spaced review calendar</a> gives you the dates.</p>"""),
        ]),
   dict(slug="how-to-study-for-finals-in-a-week", tag="Finals", date="2026-10-27",
-       title="Study for Finals in a Week: A Day-by-Day Plan",
+       title="Finals Study Schedule: A 7-Day Study Plan for Finals",
        h1="How to study for finals in a week",
-       desc="A day-by-day plan for studying for finals in one week: sort your exams, learn by recall, practise under time pressure, and sleep before the exam.",
+       desc="A 7-day finals study schedule: sort your exams, learn by recall, practise under time pressure, and sleep before the exam.",
        lead="Seven days, several exams. Here’s a plan that fits, day by day.",
        card="A day-by-day plan for the last week before finals.",
        kit="The free Study Focus Kit has printable worksheets for phone distractions, notes and long study days.",
        sections=[
+         ("The 7-day finals study schedule", """<p>Spend the first day sorting what you know, three days learning the weak topics by recall, two days on timed practice and the last day on light review. Days are counted down to your first final.</p>
+<div class="table-scroll"><table class="mini-table"><thead><tr><th scope="col">Days left</th><th scope="col">What to do</th><th scope="col">Done when</th></tr></thead>
+<tbody><tr><td>7</td><td>List exams and topics, mark the weak ones, collect past papers</td><td>Every hour this week has a subject</td></tr>
+<tr><td>6 to 4</td><td>Learn weak topics by recall, two or more subjects a day</td><td>You can write each topic’s main points with notes closed</td></tr>
+<tr><td>3 to 2</td><td>Timed practice, then fix every mistake</td><td>You have a list of mistakes and why each happened</td></tr>
+<tr><td>1</td><td>Review the mistake list, stop early, sleep</td><td>Nothing new has been started</td></tr></tbody></table></div>
+<p>Example split, our own arithmetic: with 25 study hours and three finals weighted 5, 3 and 2 by how much work each needs, give them 12.5, 7.5 and 5 hours.</p>"""),
          ("Start with the numbers", """<p>A week sounds like a lot until you count it. Five study days at five hours is 25 hours, shared between every exam you have. Put your exam dates and daily hours into the <a href="/tools/exam-countdown/">exam countdown</a> to see your real total before you plan anything.</p>
 <p>Then check what each exam is worth to you. The <a href="/tools/final-grade-calculator/">final grade calculator</a> shows the score you need on each final for the grade you want. An exam where you need 60% to keep an A gets less time than one where you need 85% to pass.</p>"""),
          ("Day 7: sort everything", """<ul>
