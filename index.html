@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FocusFlow Lab: Free Exam Study Plans, Tools &amp; Printable Planners</title>
+<title>Free Exam Study Plans, Tools &amp; Planners | FocusFlow Lab</title>
 <meta name="description" content="Build a free exam study plan, track practice scores and weak topics, or choose printable NCLEX, MCAT, CPA and other exam planners.">
 <link rel="canonical" href="https://thefocusflowlab.com/">
 <meta name="p:domain_verify" content="4a1a214ca9f2bba2c56103a646c183b9">
@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bricolage-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=aba398dc">
+<link rel="stylesheet" href="assets/site.css?v=ffa6e1ad">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -372,12 +372,49 @@
       <div>
         <h1>Study smarter, focus longer.</h1>
         <p class="lead">Free study plans for 14 exams, study tools that run in your browser, and short guides to help you focus. No sign-up needed.</p>
-        <div class="actions">
-          <a class="btn" href="#free-kit">Get the free kit</a>
-          <a class="btn btn-soft" href="/study-plan/">Plan my exam</a>
-        </div>
       </div>
+      <nav class="sheet exam-pick" aria-labelledby="pick-title">
+        <p class="sheet-title" id="pick-title">Pick your exam <span>14 free plans</span></p>
+        <ul class="chips">
+          <li><a class="chip" href="/study-plan/nclex/">NCLEX-RN</a></li>
+          <li><a class="chip" href="/study-plan/nclex-pn/">NCLEX-PN</a></li>
+          <li><a class="chip" href="/study-plan/teas/">TEAS</a></li>
+          <li><a class="chip" href="/study-plan/naplex/">NAPLEX</a></li>
+          <li><a class="chip" href="/study-plan/mcat/">MCAT</a></li>
+          <li><a class="chip" href="/study-plan/usmle-step-1/">USMLE Step 1</a></li>
+          <li><a class="chip" href="/study-plan/pance/">PANCE</a></li>
+          <li><a class="chip" href="/study-plan/dat/">DAT</a></li>
+          <li><a class="chip" href="/study-plan/gre/">GRE</a></li>
+          <li><a class="chip" href="/study-plan/lsat/">LSAT</a></li>
+          <li><a class="chip" href="/study-plan/gmat/">GMAT</a></li>
+          <li><a class="chip" href="/study-plan/cpa-far/">CPA FAR</a></li>
+          <li><a class="chip" href="/study-plan/cpa-aud/">CPA AUD</a></li>
+          <li><a class="chip" href="/study-plan/cpa-reg/">CPA REG</a></li>
+        </ul>
+        <p class="exam-pick-foot">Fell behind on your plan? The <a href="/app/">exam catch-up plan</a> re-spreads missed work over the days you have left.</p>
+      </nav>
+    </section>
 
+    <section class="band" aria-labelledby="plans-title" data-reveal>
+      <div class="section-head">
+        <h2 id="plans-title">Free exam study plans</h2>
+        <p>Put in your test date and free hours, get a week-by-week plan you can print. <a href="/study-plan/">See all 14 exams</a>.</p>
+      </div>
+      <ul class="cards">
+        <li><a href="/study-plan/nclex/"><span class="card-tag">Nursing</span><span class="card-name">NCLEX-RN</span><span class="card-note">Time follows the client-needs categories, with extra on your shaky areas.</span><span class="card-go">Plan it</span></a></li>
+        <li><a href="/study-plan/nclex-pn/"><span class="card-tag">Nursing</span><span class="card-name">NCLEX-PN</span><span class="card-note">For practical nurses. Weighted to the PN test plan.</span><span class="card-go">Plan it</span></a></li>
+        <li><a href="/study-plan/mcat/"><span class="card-tag">Medicine</span><span class="card-name">MCAT</span><span class="card-note">All four sections, CARS every week, full-length tests later on.</span><span class="card-go">Plan it</span></a></li>
+        <li><a href="/study-plan/usmle-step-1/"><span class="card-tag">Medicine</span><span class="card-name">USMLE Step 1</span><span class="card-note">Systems-based review with daily question blocks.</span><span class="card-go">Plan it</span></a></li>
+        <li><a href="/study-plan/gre/"><span class="card-tag">Grad school</span><span class="card-name">GRE</span><span class="card-note">Verbal, quant and writing, with practice tests built in.</span><span class="card-go">Plan it</span></a></li>
+        <li><a href="/study-plan/lsat/"><span class="card-tag">Law school</span><span class="card-name">LSAT</span><span class="card-note">Logical reasoning and reading, timed sections every week.</span><span class="card-go">Plan it</span></a></li>
+      </ul>
+    </section>
+
+    <section class="band focus-band" aria-labelledby="focus-title" data-reveal>
+      <div class="section-head">
+        <h2 id="focus-title">Try a focus day</h2>
+        <p>Four focus blocks, each ending with a quick self-test. Type what you’re studying and start the first block.</p>
+      </div>
       <div class="sheet day-sheet focus-day" id="focus-day" aria-label="Your focus day">
         <p class="sheet-title">Your focus day <span id="fd-count">Four blocks</span></p>
         <div class="fd-top" id="fd-top" hidden>
@@ -406,21 +443,6 @@
         <p class="foot fd-save">Saved in this browser only. <a href="/tools/focus-timer/">Open the full focus timer</a></p>
         <p class="visually-hidden" id="fd-live" aria-live="polite"></p>
       </div>
-    </section>
-
-    <section class="band" aria-labelledby="plans-title" data-reveal>
-      <div class="section-head">
-        <h2 id="plans-title">Free exam study plans</h2>
-        <p>Put in your test date and free hours, get a week-by-week plan you can print. <a href="/study-plan/">See all 14 exams</a>. Already behind? The <a href="/app/">exam catch-up plan</a> re-spreads missed work over the days you have left.</p>
-      </div>
-      <ul class="cards">
-        <li><a href="/study-plan/nclex/"><span class="card-tag">Nursing</span><span class="card-name">NCLEX-RN</span><span class="card-note">Time follows the client-needs categories, with extra on your shaky areas.</span><span class="card-go">Plan it</span></a></li>
-        <li><a href="/study-plan/nclex-pn/"><span class="card-tag">Nursing</span><span class="card-name">NCLEX-PN</span><span class="card-note">For practical nurses. Weighted to the PN test plan.</span><span class="card-go">Plan it</span></a></li>
-        <li><a href="/study-plan/mcat/"><span class="card-tag">Medicine</span><span class="card-name">MCAT</span><span class="card-note">All four sections, CARS every week, full-length tests later on.</span><span class="card-go">Plan it</span></a></li>
-        <li><a href="/study-plan/usmle-step-1/"><span class="card-tag">Medicine</span><span class="card-name">USMLE Step 1</span><span class="card-note">Systems-based review with daily question blocks.</span><span class="card-go">Plan it</span></a></li>
-        <li><a href="/study-plan/gre/"><span class="card-tag">Grad school</span><span class="card-name">GRE</span><span class="card-note">Verbal, quant and writing, with practice tests built in.</span><span class="card-go">Plan it</span></a></li>
-        <li><a href="/study-plan/lsat/"><span class="card-tag">Law school</span><span class="card-name">LSAT</span><span class="card-note">Logical reasoning and reading, timed sections every week.</span><span class="card-go">Plan it</span></a></li>
-      </ul>
     </section>
 
     <section class="band" id="free-kit" aria-labelledby="kit-title" data-reveal>
