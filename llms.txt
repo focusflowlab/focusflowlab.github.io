@@ -3,6 +3,7 @@
 > FocusFlow Lab makes simple study systems for students: fewer phone distractions, notes that stick, calmer exam weeks. It runs a YouTube channel, a free printable Study Focus Kit, free exam study plan generators and a $5 Exam Sprint Planner.
 
 ## Free tools
+- [Exam catch-up plan app](https://thefocusflowlab.com/app/): for students who fell behind on an exam study plan. Today's checklist, missed work re-spread over the days left, and an on-track meter. Works offline, saved in the browser only.
 - [NCLEX study plan generator](https://thefocusflowlab.com/study-plan/nclex/): week-by-week NCLEX-RN plan from your exam date, daily hours and weak client-needs areas. Free, no sign-up, prints cleanly.
 - [MCAT study schedule generator](https://thefocusflowlab.com/study-plan/mcat/): week-by-week MCAT plan across all four sections, with CARS every week and full-length tests in the second half.
 - [NCLEX-PN study plan generator](https://thefocusflowlab.com/study-plan/nclex-pn/)
