@@ -15,7 +15,7 @@ EXAMS = [("nclex-rn-8-week-planner", "NCLEX-RN", "nclex"), ("nclex-pn-6-week-pla
 
 path = "/exam-facts/"
 crumb_html, crumb_ld = crumbs([("Home", "/"), ("Exam facts", path)])
-desc = "Question counts, test length and scoring for 14 exams, with retake rules where the owner publishes them (NCLEX, MCAT, USMLE, GRE, LSAT, CPA and more), checked against each exam owner’s official page."
+desc = "Question counts, test length, scoring and retake rules for 14 exams (NCLEX, MCAT, USMLE, GRE, LSAT, CPA and more), checked against each official page."
 secs, toc = [], []
 for key, name, slug in EXAMS:
     items, srcs = OFFICIAL[key]
