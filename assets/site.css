@@ -425,8 +425,6 @@ input[type="text"] { width: 100%; min-height: 44px; padding: var(--space-xs) var
 .guide-head h1 { margin-top: var(--space-sm); }
 .guide-head .lead { margin-top: var(--space-md); color: var(--color-muted); font-size: var(--text-lead); }
 .prose .video { margin: var(--space-md) 0 var(--space-xl); max-width: 560px; }
-.guide-kit { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; margin: var(--space-xl) 0; }
-.guide-kit p { margin: 0 !important; max-width: 40ch; }
 .refs { font-size: var(--text-sm); color: var(--color-muted); }
 
 .ml-embedded :is([id^="mlb2-"], #ml-form-any).ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedSubmit button.primary { white-space: nowrap !important; }
@@ -1035,3 +1033,15 @@ html { scroll-behavior: smooth; }
 @media (max-width: 420px) { .masthead nav .nav-trigger, .masthead nav .nav-link { padding: 0 var(--space-2xs); } .masthead nav .nav-item:first-child .nav-trigger { margin-left: calc(var(--space-2xs) * -1); } }
 /* Print: the email signup box is not part of a printed plan or result */
 @media print { .tracker-offer { display: none !important; } }
+/* Homepage: exam picker in the hero (links styled as chips), focus day in its own band below the plans */
+.exam-pick .chips { list-style: none; margin: 0; padding: 0; }
+.exam-pick a.chip { display: inline-flex; align-items: center; text-decoration: none; }
+.exam-pick a.chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.exam-pick-foot { margin: var(--space-md) 0 0; font-size: var(--text-sm); color: var(--color-muted); }
+.focus-band .focus-day { max-width: 34rem; }
+/* Plan result: the hand-off to the catch-up app sits on its own line above the print/calendar buttons */
+.track-plan { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); margin: var(--space-lg) 0 var(--space-sm); }
+.track-plan .muted { font-size: var(--text-sm); max-width: 46ch; }
+/* Test time calculator: one next step under the result */
+.next-step { margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
+.next-step p { margin: 0 0 var(--space-xs); }
