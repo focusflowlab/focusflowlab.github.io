@@ -59,9 +59,11 @@ for page in pages:
     print("built", url)
 
 # Jekyll layouts and includes (guides) get the same tags; their links are absolute.
+from common import KIT_FORM
 for tpl in [*(ROOT / "_layouts").glob("*.html"), *(ROOT / "_includes").glob("*.html")]:
     text = tpl.read_text(encoding="utf-8")
-    versioned = version_assets(text, tpl.parent)
+    # Jekyll guides get the same signup form as generated pages.
+    versioned = version_assets(re.sub(r"<!-- kit-form -->.*?<!-- /kit-form -->", lambda m: f"<!-- kit-form -->\n{KIT_FORM()}\n<!-- /kit-form -->", text, flags=re.S), tpl.parent)
     if versioned != text:
         tpl.write_text(versioned, encoding="utf-8", newline="\n")
 

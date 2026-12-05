@@ -53,6 +53,25 @@ def check(root):
         if m: miss.append(f"banned text {m.group(0)!r}")
         if miss:
             problems.append(f"{url}: missing/bad -> {', '.join(miss)}")
+    # Jekyll guides (_guides/*.md, built by _layouts/guide.html): the layout carries the form, canonical and hub link.
+    layout = (root / "_layouts/guide.html").read_text(encoding="utf-8")
+    for need in ('id="kit-form"', 'rel="canonical"', '<meta name="description"'):
+        if need not in layout:
+            problems.append(f"_layouts/guide.html: missing {need}")
+    for md in sorted((root / "_guides").glob("*.md")):
+        text = md.read_text(encoding="utf-8")
+        url, miss = f"/guides/{md.stem}/", []
+        fm = text.split("---", 2)[1] if text.startswith("---") else ""
+        if not re.search(r"^layout: guide\s*$", fm, re.M): miss.append("layout: guide")
+        if not re.search(r'^title: "?.{5,}', fm, re.M): miss.append("title")
+        if not re.search(r'^description: "?.{20,}', fm, re.M): miss.append("description")
+        if f"/{url.lstrip('/')}</loc>" not in sitemap: miss.append("sitemap entry")
+        low = re.search(r"^#{2,4} (?:\d+\.\s+)?[a-z]", text, re.M)
+        if low: miss.append(f"heading starts lowercase: {low.group(0)!r}")
+        m = BANNED.search(text)
+        if m: miss.append(f"banned text {m.group(0)!r}")
+        if miss:
+            problems.append(f"{url}: missing/bad -> {', '.join(miss)}")
     return problems
 
 
