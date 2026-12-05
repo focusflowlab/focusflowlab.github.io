@@ -1031,3 +1031,7 @@ html { scroll-behavior: smooth; }
 /* Catch-up setup: hours-fit note */
 .catchup .cu-fit { margin: .75rem 0 1rem; }
 .catchup .cu-fit p { margin: 0 0 .5rem; }
+/* Phones: the five nav links fit a 360px+ screen without a hidden scroll (the last one was cut off at 375px) */
+@media (max-width: 420px) { .masthead nav .nav-trigger, .masthead nav .nav-link { padding: 0 var(--space-2xs); } .masthead nav .nav-item:first-child .nav-trigger { margin-left: calc(var(--space-2xs) * -1); } }
+/* Print: the email signup box is not part of a printed plan or result */
+@media print { .tracker-offer { display: none !important; } }

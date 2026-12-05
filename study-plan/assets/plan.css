@@ -22,7 +22,7 @@ input[type="date"], input[type="number"], select {
   background: var(--color-paper); color: var(--color-ink); font: 500 1rem var(--font-mono);
 }
 input:hover, select:hover { border-color: var(--color-accent); }
-input:invalid:not(:placeholder-shown) { border-color: var(--color-error); }
+input:user-invalid { border-color: var(--color-error); } /* not :invalid: an untouched empty date field must not start red */
 fieldset { border: 0; padding: 0; margin: var(--space-lg) 0 0; min-width: 0; }
 .topics { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .topic {
