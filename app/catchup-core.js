@@ -118,15 +118,16 @@
     const goal = Number(raw.goal);
     if (!(goal > 0 && goal < 5000)) bad('The backup has no valid hours goal.');
     const log = {};
-    for (const d in raw.log || {}) {
+    const list = (x) => (Array.isArray(x) ? x : []);
+    for (const d in (raw.log && typeof raw.log === 'object') ? raw.log : {}) {
       if (!date.test(d)) continue;
-      log[d] = { blocks: (raw.log[d].blocks || []).filter((b) => b && typeof b.topic === 'string').map((b) =>
+      log[d] = { blocks: list(raw.log[d] && raw.log[d].blocks).filter((b) => b && typeof b.topic === 'string').map((b) =>
         ({ topic: b.topic.slice(0, 120), h: Math.min(14, Math.max(0, Number(b.h) || 0)), s: ['done', 'half'].includes(b.s) ? b.s : '' })) };
     }
     return { v: 1, exam: raw.exam, examDate: raw.examDate, hours, goal, log,
       start: date.test(raw.start || '') ? raw.start : undefined,
-      weak: (raw.weak || []).filter(Number.isInteger),
-      rest: (raw.rest || []).filter((d) => date.test(d)) };
+      weak: list(raw.weak).filter(Number.isInteger),
+      rest: list(raw.rest).filter((d) => typeof d === 'string' && date.test(d)) };
   }
 
   const api = { key, parse, addDays, daysBetween, hoursDone, plannedOn, status, fitHours, phase, blocksFor, cleanState };

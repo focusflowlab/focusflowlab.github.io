@@ -74,5 +74,12 @@ const fit = C.fitHours(big, T);
 check(C.status(Object.assign({}, big, { hours: fit }), T).level === 'ontrack' && fit[0] === 0 && fit[1] <= 14, `fitted hours ${fit.join(',')} start on track, days off stay off`);
 check(C.fitHours(base({ hours: [0, 0, 0, 0, 0, 0, 0] }), T)[1] > 0, 'no hours at all: fits Mon-Fri');
 
+// 12. Malformed backups give a readable message or a clean state, never a TypeError
+const odd = { exam: 'x', examDate: '2027-01-31', hours: [0, 2, 2, 2, 2, 2, 0], goal: 40, log: { '2027-01-04': null, '2027-01-05': { blocks: 'x' } }, weak: 'x', rest: [5, null, '2027-01-06'] };
+let cs = null; try { cs = C.cleanState(odd, ['x']); } catch (e) { cs = e; }
+check(cs && !(cs instanceof Error) && cs.log['2027-01-04'].blocks.length === 0 && cs.weak.length === 0 && cs.rest.join() === '2027-01-06', 'odd log/weak/rest values are dropped, not thrown');
+let msg = ''; try { C.cleanState([1, 2], ['x']); } catch (e) { msg = e.message; }
+check(/exam/.test(msg), 'an array file gets a readable message');
+
 console.log(failed ? `${failed} FAILED` : 'ALL PASSED');
 process.exit(failed ? 1 : 0);

@@ -125,7 +125,7 @@ body = f"""{crumb_html}
 
 html = shell(path=path, title="Exam Catch-Up Plan: Free Offline Study Planner App", desc=desc, og_title="Exam catch-up plan from FocusFlow Lab",
              ld=ld, body=body, css_depth=1,
-             extra_head=PLAN_CSS + '\n  <link rel="manifest" href="/app/manifest.webmanifest">\n  <meta name="theme-color" content="#2b8a85">\n  <meta name="apple-mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-title" content="Catch-Up">',
+             extra_head=PLAN_CSS + '\n  <link rel="manifest" href="/app/manifest.webmanifest">\n  <meta name="theme-color" content="#2b8a85">\n  <meta name="mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-title" content="Catch-Up">',
              scripts='\n<script src="/app/exams.js" defer></script>\n<script src="/app/catchup-core.js" defer></script>\n<script src="/app/app.js" defer></script>')
 (ROOT / "app/index.html").write_text(html, encoding="utf-8", newline="\n")
 print("wrote app/index.html, app/exams.js with", len(EXAMS), "exams")

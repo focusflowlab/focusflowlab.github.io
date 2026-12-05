@@ -142,7 +142,8 @@
     const st = C.status(state, t);
     $('cu-setup').hidden = true;
     $('cu-today').hidden = false;
-    $('cu-sub').textContent = `${exam.name} in ${st.daysToExam} day${st.daysToExam === 1 ? '' : 's'}. ${hrs(st.doneBefore + st.doneToday)} done of ${hrs(state.goal)}.`;
+    const when = st.daysToExam < 0 ? 'test date has passed' : st.daysToExam === 0 ? 'is today' : `in ${st.daysToExam} day${st.daysToExam === 1 ? '' : 's'}`;
+    $('cu-sub').textContent = `${exam.name} ${when}. ${hrs(st.doneBefore + st.doneToday)} done of ${hrs(state.goal)}.`;
     meter(st, exam);
     // A list saved by an older version may be longer than today's hours: rebuild it if nothing is ticked yet.
     const cur = state.log[t];
@@ -158,13 +159,14 @@
         </div></li>`).join('');
     const rest = state.rest.includes(t);
     $('cu-none').hidden = blocks.length > 0;
-    $('cu-none').textContent = rest ? 'Rest day. Nothing to do today; the plan runs over your other days.' : st.daysToExam <= 1 ? 'Rest today. Sleep early and check your ID and start time.' : 'No study planned today.';
+    $('cu-none').textContent = rest ? 'Rest day. Nothing to do today; the plan runs over your other days.' : st.daysToExam < 0 ? 'Your test date has passed. Use “Change date or hours” to plan for a new date.' : st.daysToExam <= 1 ? 'Rest today. Sleep early and check your ID and start time.' : 'No study planned today.';
     $('cu-rest').textContent = rest ? 'Undo rest day' : 'Make today a rest day';
     $('cu-rest').hidden = st.daysToExam <= 1 || (!rest && blocks.some((b) => b.s));
   }
   $('cu-blocks').addEventListener('click', (ev) => {
     const btn = ev.target.closest('button[data-i]');
     if (!btn) return;
+    if (!state.log[today()]) return render(); // the day changed since the list was drawn
     const b = state.log[today()].blocks[+btn.dataset.i];
     b.s = b.s === btn.dataset.s ? '' : btn.dataset.s;
     save();
