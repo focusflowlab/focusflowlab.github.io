@@ -1002,8 +1002,9 @@ for (const [slug, setup, out] of [
   // L9 embed links leave the iframe; L15 plan page offer applies the 5,000 limit and the renamed topics.
   for (const p of ['/embed/exam-countdown/', '/embed/test-time-calculator/']) {
     const { page } = await open(p);
-    const ok = await page.$$eval('a[href*="study-plan"]', (as) => as.length > 0 && as.every((a) => a.target === '_blank' && a.href.startsWith('https://thefocusflowlab.com/')));
-    check(ok, `${p}: study-plan link opens in a new tab with the full address`);
+    // Every link inside the tool (the test-time result now points to the time-per-question guide, not the study plans).
+    const ok = await page.$$eval('main form a[href], main .count-result a[href]', (as) => as.length > 0 && as.every((a) => a.target === '_blank' && a.href.startsWith('https://thefocusflowlab.com/')));
+    check(ok, `${p}: links in the tool open in a new tab with the full address`);
     await page.close();
   }
 }

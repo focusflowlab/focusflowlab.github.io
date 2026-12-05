@@ -21,10 +21,12 @@
       `<label class="topic"><input type="checkbox" name="weak" value="${i}"${weak.includes(i) ? ' checked' : ''}>${esc(t.name)}</label>`).join('');
     $('cu-goal-note').textContent = `${exam.name} study plans use about ${exam.min} to ${exam.max} hours. A planning estimate, not an official figure.`;
   }
-  function openSetup() {
-    const s = state;
-    const fromLink = new URLSearchParams(location.search).get('exam');
-    const exam = (s && examOf(s.exam)) || EXAMS.find((e) => e.slug === fromLink) || EXAMS[0];
+  // A study plan's "Track this plan" link (?exam=<slug>) picks the exam once, even over a saved plan for another exam.
+  const linked = EXAMS.find((e) => e.slug === new URLSearchParams(location.search).get('exam'));
+  if (linked) history.replaceState(null, '', location.pathname);
+  function openSetup(pick) {
+    const exam = pick || (state && examOf(state.exam)) || EXAMS[0];
+    const s = state && state.exam === exam.id ? state : null; // the saved plan's values only for the same exam
     form.exam.value = exam.id;
     // Reuse the date and hours saved on the matching study plan page, if any.
     let plan = {};
@@ -37,7 +39,7 @@
     }
     form.goal.value = s ? s.goal : Math.round((exam.min + exam.max) / 2);
     topicBoxes(exam, s ? s.weak : []);
-    $('cu-cancel').hidden = !s;
+    $('cu-cancel').hidden = !state;
     $('cu-setup').hidden = false;
     $('cu-today').hidden = true;
     fitNote();
@@ -116,7 +118,7 @@
     render();
   });
   $('cu-cancel').addEventListener('click', render);
-  $('cu-edit').addEventListener('click', openSetup);
+  $('cu-edit').addEventListener('click', () => openSetup());
 
   /* ---------- today ---------- */
   const ADVICE = {
@@ -137,7 +139,7 @@
       ${numbers}<p>${ADVICE[st.level](st, exam)}</p>`;
   }
   function render() {
-    if (!state) return openSetup();
+    if (!state) return openSetup(linked);
     const exam = examOf(state.exam), t = today();
     const st = C.status(state, t);
     $('cu-setup').hidden = true;
@@ -225,5 +227,5 @@
   // A new day starts while the app stays open: redraw.
   let shown = today();
   document.addEventListener('visibilitychange', () => { if (!document.hidden && today() !== shown) { shown = today(); render(); } });
-  render();
+  if (linked && state && state.exam !== linked.id) openSetup(linked); else render();
 })();

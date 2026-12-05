@@ -141,7 +141,10 @@ TOOLS = [
               <div><dt>Review time</dt><dd id="r-review"></dd></div>
             </dl>
             <p class="muted">Checkpoints: <span id="r-points"></span></p>
-            <p><a href="https://thefocusflowlab.com/study-plan/" target="_blank" rel="noopener">Build a free study plan for your exam</a></p>
+            <div class="next-step">
+              <p><strong>Next step:</strong> see the real time per question for the NCLEX, MCAT, LSAT and 9 more exams, so you practise at the right pace.</p>
+              <p><a class="btn btn-soft" href="https://thefocusflowlab.com/guides/exam-length-time-per-question/" target="_blank" rel="noopener">Time per question for 12 exams</a> <a href="https://thefocusflowlab.com/#free-kit" target="_blank" rel="noopener">or get the free study kit</a></p>
+            </div>
           </div>
         </form>""",
        how="""<p>Divide the time by the questions and you have your average. The number is only useful if you check it while you test, so the calculator also gives checkpoints: where you should be a quarter, half and three quarters of the way through.</p>

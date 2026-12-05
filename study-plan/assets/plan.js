@@ -342,12 +342,12 @@
       <ul class="legend">${legend}</ul>
       ${warning}
       ${weeks}
+      <p class="track-plan no-print"><a class="btn" href="/app/?exam=${location.pathname.split('/')[2]}">Track this plan day by day</a> <span class="muted">Today’s checklist in the free catch-up app. Miss a day and the work is re-spread over the days left. Works offline.</span></p>
       <div class="plan-actions">
         <button class="btn" type="button" id="print-plan">Print or save as PDF</button>
         <button class="btn btn-soft" type="button" id="print-pack">Print my full plan pack</button>
         <button class="btn btn-soft" type="button" id="print-days">Print my first week, day by day</button>
         <button class="btn btn-soft" type="button" id="add-cal">Add to my calendar (.ics)</button>
-        <a class="btn btn-soft" href="/app/?exam=${location.pathname.split('/')[2]}">Open in the catch-up app</a>
         <a class="btn btn-quiet" href="#plan-form">Change my answers</a>
       </div>
       <p class="muted cal-note">The calendar file has one event per study session, starting at 6 pm (earlier on very long days, so it ends by midnight), and your exam day. Move any session after you import it into Google Calendar, Apple Calendar or Outlook.</p>`;
