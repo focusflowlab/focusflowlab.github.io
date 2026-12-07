@@ -99,7 +99,7 @@ def SIGNUP_FORM(title, text, cta, exam_field, indent):
     <p>{text}</p>
   </div>
   <div class="tracker-action">
-    <form class="kit-form" id="kit-form" action="https://assets.mailerlite.com/jsonp/2740917/forms/202322886786024656/subscribe" method="post" novalidate>
+    <form class="kit-form" id="kit-form" method="post" novalidate>
       <label for="kit-email">Email address</label>
       <div class="kit-row">
         <input type="email" id="kit-email" name="fields[email]" autocomplete="email" required placeholder="you@example.com" aria-describedby="kit-status">

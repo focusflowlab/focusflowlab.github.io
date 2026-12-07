@@ -46,6 +46,8 @@
 (() => {
   const form = document.getElementById('kit-form');
   if (!form) return;
+  // Kept out of the HTML so spam bots that scrape form addresses find nothing to post to.
+  const endpoint = 'https://assets.mailerlite.com/jsonp/' + ['2740917', 'forms', '202322886786024656', 'subscribe'].join('/');
   const input = form.querySelector('#kit-email');
   const status = form.querySelector('#kit-status');
   const button = form.querySelector('button[type="submit"]');
@@ -62,7 +64,7 @@
     try {
       const data = new FormData(form);
       data.delete('website');
-      const res = await fetch(form.action, { method: 'POST', body: data });
+      const res = await fetch(endpoint, { method: 'POST', body: data });
       const json = await res.json();
       if (json.success) {
         form.reset(); form.dataset.sent = '1';

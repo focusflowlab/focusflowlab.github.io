@@ -833,7 +833,7 @@ for (const [slug, setup, out] of [
     await typeInto(page, box, 'PASTE:  test+ui@example.com '); await btn.click({ count: 2 }); await wait(400);
     const ok = await page.$eval('#kit-status', (e) => e.textContent);
     const examField = (sent[0] || '').includes('fields[exam]');
-    check(refused && sent.length === 1 && ok.includes('Check your inbox') && (path === '/' || examField) && !errs.length,
+    check(refused && sent.length === 1 && /check your inbox/i.test(ok) && (path === '/' || examField) && !errs.length,
       `signup ${path}: 5 bad emails refused, nothing sent; good email (pasted with spaces, double-clicked) sent once (${sent.length})${path === '/' ? '' : ', exam field included ' + examField}`);
     await page.close();
   }
