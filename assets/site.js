@@ -66,7 +66,7 @@
       const json = await res.json();
       if (json.success) {
         form.reset(); form.dataset.sent = '1';
-        say('Check your inbox! First you get an email called \u201cConfirmation email\u201d from FocusFlow Lab: open its link, and the kit arrives within a minute or two. If you don\u2019t see either, check Promotions or Spam.');
+        say('Check your inbox for an email called \u201cConfirmation email\u201d from FocusFlow Lab. It mentions a newsletter, but it\u2019s the one for your kit: press \u201cConfirm your email\u201d and the kit arrives within a minute or two. Not there? Check Promotions or Spam.');
       } else {
         const msg = json.errors && json.errors.fields && json.errors.fields.email ? json.errors.fields.email[0] : 'Something went wrong. Please try again.';
         say(msg, true);

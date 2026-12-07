@@ -113,7 +113,8 @@ TOOLS = [
             <li><strong>Count hours, not days.</strong> Hours are what you spend. Days include work, classes and sleep.</li>
             <li><strong>Be honest about days a week.</strong> A plan that assumes seven study days usually breaks in week one.</li>
             <li><strong>Leave the last day free.</strong> Rest before an exam is part of the plan, not time lost.</li>
-          </ul>""",
+          </ul>
+          <p><strong>Keep the countdown in your toolbar.</strong> The free FocusFlow Exam Countdown extension shows the days left for your exam in one click, and saves what you enter on your device only. Get it for <a href="https://chromewebstore.google.com/detail/focusflow-exam-countdown/abekcbgibhbfccjbdfmghonmlflckelj" rel="noopener">Chrome</a> or <a href="https://microsoftedge.microsoft.com/addons/detail/kdobhhegokdlfhjcolkecjlephpbolag" rel="noopener">Edge</a>.</p>""",
        faq=[("How is the number of study days worked out?", "Days left times the days a week you study, divided by seven, rounded."),
             ("Does it count today?", "It counts from today to the day before the exam."),
             ("Is my date saved?", "Yes, in this browser only, so the countdown is there next time you open the page.")],
