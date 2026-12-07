@@ -1054,3 +1054,11 @@ html { scroll-behavior: smooth; }
   .catchup .plan h2, .catchup .reading h2 { font-size: var(--text-2xl); }
   .catchup > .tracker-offer { margin-top: 32px; }
 }
+
+/* Home "focus day": words beside the widget on wide screens, so no empty right half. */
+.focus-band .focus-day { rotate: 0deg; margin-top: var(--space-lg); }
+@media (min-width: 900px) {
+  .focus-band { display: grid; grid-template-columns: minmax(0, 1fr) 34rem; gap: var(--space-xl); align-items: center; }
+  .focus-band .section-head { margin: 0; }
+  .focus-band .focus-day { margin: 0; width: 100%; }
+}
