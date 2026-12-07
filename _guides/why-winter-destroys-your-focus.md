@@ -5,7 +5,7 @@ description: "Dark winter days make studying feel impossible, but fixing your se
 lead: "A winter study arc replaces low energy with a smart environment."
 card: "A winter study arc replaces low energy with a smart environment."
 tag: "Focus"
-video: ""
+video: "fQ5b0wtI7Kc"
 date: 2026-11-29
 ---
 Dark winter days make studying feel impossible, but fixing your setup will bring back your focus.
