@@ -1046,3 +1046,11 @@ html { scroll-behavior: smooth; }
 .next-step { margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
 .next-step p { margin: 0 0 var(--space-xs); }
 .home-hero .lead + p { margin-top: var(--space-md); }
+/* Catch-up app on phones: one 32px rhythm between sections, a gap under every section title, titles one size */
+@media (max-width: 860px) {
+  .catchup .hero { padding-bottom: var(--space-lg); }
+  .catchup .plan { padding-bottom: 32px; }
+  .catchup .cu-setup > h2, .catchup .cu-today > .plan-head { margin-bottom: var(--space-md); }
+  .catchup .plan h2, .catchup .reading h2 { font-size: var(--text-2xl); }
+  .catchup > .tracker-offer { margin-top: 32px; }
+}
