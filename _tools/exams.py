@@ -6,7 +6,7 @@ JS task strings use typographic apostrophes (’) only, so single quotes never b
 """
 import json, pathlib, html
 from prices import fill
-from common import TRACKER_FORM, TRACKERS
+from common import TRACKER_FORM, TRACKERS, RESULT_FORM
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TODAY = "2026-10-26"
@@ -126,8 +126,8 @@ EXAMS = [
   {
     "slug": "usmle-step-1",
     "short": "USMLE Step 1",
-    "title": "USMLE Step 1 Study Schedule Generator: Free Plan",
-    "desc": "Put in your USMLE Step 1 date and daily hours. Get a week-by-week systems-based schedule with question blocks and self-assessments built in.",
+    "title": "USMLE Step 1 Study Schedule: Free Week-by-Week Plan",
+    "desc": "Enter your Step 1 date and daily hours to get a systems-based week-by-week schedule with question blocks and self-assessments. Free, print or save as PDF.",
     "og_title": "USMLE Step 1 study schedule generator",
     "h1": "Your Step 1 dedicated period, week by week.",
     "lead": "Put in your test date and your study hours. You get a systems-based schedule with daily question blocks and self-assessments.",
@@ -365,8 +365,8 @@ EXAMS = [
   {
     "slug": "cpa-far",
     "short": "CPA FAR",
-    "title": "CPA FAR Study Plan Generator: Free Weekly Schedule",
-    "desc": "Put in your CPA FAR exam date and study hours. Get a week-by-week plan across the three FAR content areas, with practice questions and simulations built in.",
+    "title": "CPA FAR Study Schedule: Free Week-by-Week Plan",
+    "desc": "Enter your FAR exam date and hours to get a week-by-week plan for the three content areas, with practice questions and simulations. Free, print or save as PDF.",
     "og_title": "CPA FAR study plan generator",
     "h1": "Your CPA FAR study plan, week by week.",
     "lead": "Put in your exam date and the hours you have. You get a plan across the FAR areas, with simulations in the second half.",
@@ -412,8 +412,8 @@ EXAMS = [
   {
     "slug": "teas",
     "short": "ATI TEAS",
-    "title": "TEAS Study Plan Generator: Free Weekly TEAS 7 Schedule",
-    "desc": "Put in your ATI TEAS test date and study hours. Get a week-by-week plan across reading, math, science and English, weighted to the TEAS 7 question counts.",
+    "title": "TEAS 7 Study Plan: Free Schedule From Your Test Date",
+    "desc": "Enter your ATI TEAS date and hours to get a week-by-week plan for reading, math, science and English, weighted by question count. Free, print or save as PDF.",
     "og_title": "TEAS study plan generator",
     "h1": "Your TEAS study plan, week by week.",
     "lead": "Put in your test date and the hours you have. You get a plan across all four TEAS sections, with science getting the most time.",
@@ -459,8 +459,8 @@ EXAMS = [
   {
     "slug": "dat",
     "short": "DAT",
-    "title": "DAT Study Schedule Generator: Free Weekly Plan",
-    "desc": "Put in your DAT date and study hours. Get a week-by-week plan across biology, chemistry, perceptual ability, reading and quantitative reasoning.",
+    "title": "DAT Study Schedule: Free Plan From Your Test Date",
+    "desc": "Enter your DAT date and hours to get a week-by-week schedule for biology, chemistry, PAT, reading and quantitative reasoning. Free, print or save as PDF.",
     "og_title": "DAT study schedule generator",
     "h1": "Your DAT study schedule, week by week.",
     "lead": "Put in your test date and the hours you have. You get a plan across every DAT section, with perceptual ability practice every week.",
@@ -507,8 +507,8 @@ EXAMS = [
   {
     "slug": "gmat",
     "short": "GMAT",
-    "title": "GMAT Planner: Free Week-by-Week GMAT Study Plan",
-    "desc": "A free GMAT planner: put in your test date and study hours and get a week-by-week plan across Quantitative Reasoning, Verbal Reasoning and Data Insights, with practice exams built in.",
+    "title": "GMAT Study Planner: Free Plan From Your Test Date",
+    "desc": "Free GMAT planner: enter your test date and hours, get a week-by-week plan for Quant, Verbal and Data Insights with practice exams. Print it or save as PDF.",
     "og_title": "GMAT study plan generator",
     "h1": "Your GMAT study plan, week by week.",
     "lead": "Put in your test date and the hours you have. You get a plan across all three GMAT sections, with practice exams in the second half.",
@@ -754,7 +754,7 @@ def page(e):
 
       <section id="plan" class="plan" aria-live="polite"></section>
 
-      <section class="reading">
+{planner_offer(e)}{(TRACKER_FORM(e['slug'], '      ') if e['slug'] in TRACKERS else RESULT_FORM('      ')) + chr(10) + chr(10)}      <section class="reading">
         <h2>How the plan is put together</h2>
         <div class="prose">
           {e['how']}{GUIDE_LINK.get(e['slug'], '')}
@@ -775,14 +775,7 @@ def page(e):
         </div>
       </section>
 
-{(TRACKER_FORM(e['slug'], '      ') + chr(10) + chr(10)) if e['slug'] in TRACKERS else ''}{related_block(e)}{planner_offer(e)}      <aside class="kit" aria-label="Free Study Focus Kit">
-        <div>
-          <h2>Staying focused is the hard part.</h2>
-          <p>The free Study Focus Kit has 5 printable worksheets for phone distractions, notes that stick and long study days, plus a free printable study planner.</p>
-        </div>
-        <a class="btn" href="/#free-kit">Get the free kit</a>
-      </aside>
-    </main>
+{related_block(e)}    </main>
     <aside class="page-note" aria-label="About this page">
       <p>Made by FocusFlow Lab. Last reviewed November 2026. Questions or corrections: <a href="mailto:hello@thefocusflowlab.com">hello@thefocusflowlab.com</a></p>
       <p>{e['note']}</p>

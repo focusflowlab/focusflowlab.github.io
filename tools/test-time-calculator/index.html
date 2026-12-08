@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test Time Calculator: How Long Per Question? (Free)</title>
-  <meta name="description" content="How long should a 30, 50 or 100 question test take? Enter the time and number of questions to get your time per question and pacing checkpoints. Free, no sign-up.">
+  <title>Test Time Calculator: How Much Time Per Question?</title>
+  <meta name="description" content="50 questions in 35 minutes is 42 seconds each. Enter your own time and question count to get time per question and pacing checkpoints. Free, no sign-up.">
   <link rel="canonical" href="https://thefocusflowlab.com/tools/test-time-calculator/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FocusFlow Lab">
   <meta property="og:title" content="Test time calculator from FocusFlow Lab">
-  <meta property="og:description" content="How long should a 30, 50 or 100 question test take? Enter the time and number of questions to get your time per question and pacing checkpoints. Free, no sign-up.">
+  <meta property="og:description" content="50 questions in 35 minutes is 42 seconds each. Enter your own time and question count to get time per question and pacing checkpoints. Free, no sign-up.">
   <meta property="og:url" content="https://thefocusflowlab.com/tools/test-time-calculator/">
   <meta property="og:image" content="https://thefocusflowlab.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
       "@type": "WebApplication",
       "name": "Test time calculator",
       "url": "https://thefocusflowlab.com/tools/test-time-calculator/",
-      "description": "How long should a 30, 50 or 100 question test take? Enter the time and number of questions to get your time per question and pacing checkpoints. Free, no sign-up.",
+      "description": "50 questions in 35 minutes is 42 seconds each. Enter your own time and question count to get time per question and pacing checkpoints. Free, no sign-up.",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any",
       "isAccessibleForFree": true,
@@ -341,6 +341,27 @@
         </form>
       </section>
 
+      <aside class="sheet tracker-offer" aria-label="Free printable study planner and focus kit">
+        <div class="tracker-copy">
+          <h2 class="tracker-title">Free printable study planner and focus kit</h2>
+          <p>A weekly timetable, exam tracker, daily focus page and review log to print, plus 5 focus worksheets. Enter your email and it arrives in your inbox.</p>
+        </div>
+        <div class="tracker-action">
+          <form class="kit-form" id="kit-form" method="post" novalidate>
+            <label for="kit-email">Email address</label>
+            <div class="kit-row">
+              <input type="email" id="kit-email" name="fields[email]" autocomplete="email" required placeholder="you@example.com" aria-describedby="kit-status">
+              <button class="btn" type="submit">Send me the kit</button>
+            </div>
+            <div class="kit-trap" aria-hidden="true"><label for="kit-website">Leave this empty</label><input type="text" id="kit-website" name="website" tabindex="-1" autocomplete="off"></div>
+            <input type="hidden" name="ml-submit" value="1">
+            <input type="hidden" name="anticsrf" value="true">
+            <p class="kit-status" id="kit-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="form-note">You’ll also get a few study emails and occasional planner news. Unsubscribe any time. <a href="/privacy.html#focusflow-lab-email-list-and-shop">How we use your email</a>.</p>
+        </div>
+      </aside>
+
 
       <section class="reading">
         <h2>How to use it</h2>
@@ -424,27 +445,6 @@
           <p>Pick your exam for a free week-by-week study plan, or print one. <a href="/planners/">See the $5 printable planners.</a></p>
         </div>
         <a class="btn" href="/study-plan/">Free exam study plans</a>
-      </aside>
-
-      <aside class="sheet tracker-offer" aria-label="Free Study Focus Kit: 5 printable worksheets">
-        <div class="tracker-copy">
-          <h2 class="tracker-title">Free Study Focus Kit: 5 printable worksheets</h2>
-          <p>Stop checking your phone, make notes you remember, clear your head before a session, get through long study days and cover your syllabus on time. One PDF, sent to your inbox.</p>
-        </div>
-        <div class="tracker-action">
-          <form class="kit-form" id="kit-form" method="post" novalidate>
-            <label for="kit-email">Email address</label>
-            <div class="kit-row">
-              <input type="email" id="kit-email" name="fields[email]" autocomplete="email" required placeholder="you@example.com" aria-describedby="kit-status">
-              <button class="btn" type="submit">Send me the kit</button>
-            </div>
-            <div class="kit-trap" aria-hidden="true"><label for="kit-website">Leave this empty</label><input type="text" id="kit-website" name="website" tabindex="-1" autocomplete="off"></div>
-            <input type="hidden" name="ml-submit" value="1">
-            <input type="hidden" name="anticsrf" value="true">
-            <p class="kit-status" id="kit-status" role="status" aria-live="polite"></p>
-          </form>
-          <p class="form-note">You’ll also get a few study emails and occasional planner news. Unsubscribe any time. <a href="/privacy.html#focusflow-lab-email-list-and-shop">How we use your email</a>.</p>
-        </div>
       </aside>
     </main>
   </div>

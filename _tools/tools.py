@@ -1,6 +1,6 @@
 """Generate /tools/ pages.  Run: python _tools/tools.py && python _tools/build.py"""
 import pathlib, json, html
-from common import shell, crumbs, ORG, SITE, KIT_FORM
+from common import shell, crumbs, ORG, SITE, KIT_FORM, RESULT_FORM
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PLAN_CSS = '\n  <link rel="stylesheet" href="../../study-plan/assets/plan.css">'
@@ -120,8 +120,8 @@ TOOLS = [
             ("Is my date saved?", "Yes, in this browser only, so the countdown is there next time you open the page.")],
        script="exam-countdown.js"),
   dict(slug="test-time-calculator", name="Test time calculator", tag="Exam day",
-       title="Test Time Calculator: How Long Per Question? (Free)",
-       desc="How long should a 30, 50 or 100 question test take? Enter the time and number of questions to get your time per question and pacing checkpoints. Free, no sign-up.",
+       title="Test Time Calculator: How Much Time Per Question?",
+       desc="50 questions in 35 minutes is 42 seconds each. Enter your own time and question count to get time per question and pacing checkpoints. Free, no sign-up.",
        h1="How long can you spend on each question?",
        lead="Put in the time and the number of questions. Get your pace and checkpoints.",
        card="Minutes per question and pacing checkpoints.",
@@ -486,8 +486,8 @@ TOOLS = [
             ("Can I import cards?", "You can import a file you downloaded from this page. Other apps use different formats, so their files won’t import.")],
        script="flashcards.js"),
   dict(slug="practice-score-tracker", name="Practice score tracker", tag="Exams",
-       title="Practice Score Tracker: Find Weak Topics and Plan Your Hours",
-       desc="Log practice question sets by topic for 14 exams. See accuracy per topic, your trend, and a suggested split of next week’s study hours. Free, saved in your browser.",
+       title="Practice Test Score Tracker: Find Your Weak Topics",
+       desc="Log practice questions by topic for 14 exams and see your weakest topics, your trend and how to split next week’s study hours. Free, no sign-up.",
        h1="Where should your hours go next?",
        lead="Log each practice set. See your weak topics and a suggested split of next week’s hours.",
        card="Log practice scores and see where to spend your hours.",
@@ -623,27 +623,29 @@ def related_block(t):
 
 # Next-step box per tool: (heading, text, button label, button href, text-link label, text-link href)
 GRADES = ("Finals coming up?", "Turn your grade target into a study plan. The Exam Sprint Planner is a printable 14-day plan with four focus blocks a day and a self-test after each. [[P]], 14-day no-questions refund.",
-          "See the planners", "/planners/", "Free guide: how to study for finals in a week.", "/guides/how-to-study-for-finals-in-a-week/")
+          "See the Exam Sprint Planner", "/planners/exam-sprint-planner/", "Free guide: how to study for finals in a week.", "/guides/how-to-study-for-finals-in-a-week/")
 # GPA and weighted-grade tools get no planner pitch: free guide and free plans only.
 GRADES_FREE = ("Finals coming up?", "Turn your grade target into a study plan. Read how to cover a course in the last week, or build a free week-by-week plan for your exam.",
                "Finals in a week: the guide", "/guides/how-to-study-for-finals-in-a-week/", "Free exam study plans.", "/study-plan/")
 PLAN = ("Know your exam date? Get the plan.", "Pick your exam for a free week-by-week study plan, or print one.",
         "Free exam study plans", "/study-plan/", "See the [[P]] printable planners.", "/planners/")
+SPRINT = ("Exam in two weeks or less?", "The Exam Sprint Planner is a printable 14-day plan with four focus blocks a day and a self-test after each. [[P]], 14-day no-questions refund.",
+          "See the Exam Sprint Planner", "/planners/exam-sprint-planner/", "Or build a free exam study plan.", "/study-plan/")
 NEXT_STEP = {
     "practice-score-tracker": ("Turn the weak topics into a plan.", "Pick your exam for a free week-by-week plan, then use your suggested split to set each week’s hours. You can also add the plan to your calendar.",
                                "Free exam study plans", "/study-plan/", "See the [[P]] printable planners.", "/planners/"),
     "error-log": ("Turn misses into a plan.", "Pick your exam for a free week-by-week plan, or print the error log pages that come with the planners.",
                   "Free exam study plans", "/study-plan/", "See the [[P]] printable planners.", "/planners/"),
     "final-grade-calculator": GRADES, "gpa-calculator": GRADES_FREE, "weighted-grade-calculator": GRADES_FREE,
-    "exam-countdown": PLAN, "test-time-calculator": PLAN, "study-schedule-maker": PLAN, "reading-planner": PLAN,
+    "exam-countdown": SPRINT, "test-time-calculator": PLAN, "study-schedule-maker": SPRINT, "reading-planner": PLAN,
     "spaced-review": ("Studying for a big exam?", "Reviews need dates to fit into. Build a free week-by-week plan for your exam, or print one.",
                       "Free exam study plans", "/study-plan/", "See the [[P]] printable planners.", "/planners/"),
     "flashcards": ("Studying for a big exam?", "Cards work best inside a plan. Build a free week-by-week study plan for your exam, or print one.",
                    "Free exam study plans", "/study-plan/", "See the [[P]] printable planners.", "/planners/"),
     "study-hours-calculator": ("Exams coming? Plan the hours.", "The Exam Sprint Planner is a printable 14-day plan with four focus blocks a day and a self-test after each. [[P]], 14-day no-questions refund.",
                                "See the Exam Sprint Planner", "/planners/exam-sprint-planner/", "Or build a free exam study plan.", "/study-plan/"),
-    "focus-timer": ("Take the focus blocks offline.", "The printable planners have daily pages with four focus blocks and a self-test after each. [[P]] each, 14-day no-questions refund.",
-                    "See the planners", "/planners/", "Or build a free exam study plan.", "/study-plan/"),
+    "focus-timer": ("Take the focus blocks offline.", "The Exam Sprint Planner is a printable 14-day plan with four focus blocks a day and a self-test after each. [[P]], 14-day no-questions refund.",
+                    "See the Exam Sprint Planner", "/planners/exam-sprint-planner/", "Or build a free exam study plan.", "/study-plan/"),
 }
 
 def next_step_block(t):
@@ -717,6 +719,9 @@ def example_button(t):
     form, vals = EXAMPLES[t['slug']]
     return f'\n          <p class="example-row"><button class="btn btn-soft" type="button" data-example-for="{form}" data-example=\'{html.escape(json.dumps(vals))}\'>Try an example</button> <span class="example-note">Fills in sample numbers so you can see how it works.</span></p>'
 
+# Tools with a matching planner: its box sits right under the result.
+HAS_PLANNER = {"final-grade-calculator", "exam-countdown", "study-schedule-maker", "study-hours-calculator", "focus-timer"}
+
 def tool_page(t):
     path = f"/tools/{t['slug']}/"
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("Tools", "/tools/"), (t["name"], path)])
@@ -732,6 +737,8 @@ def tool_page(t):
         </div>
 {t['tool']}
       </section>
+{next_step_block(t) if t['slug'] in HAS_PLANNER else ''}
+{RESULT_FORM("      ")}
 {t.get('after', '')}
 
       <section class="reading">
@@ -749,9 +756,7 @@ def tool_page(t):
 
 {feedback_block(t)}
 
-{next_step_block(t)}
-
-{KIT_FORM("      ")}
+{'' if t['slug'] in HAS_PLANNER else next_step_block(t)}
     </main>"""
     return shell(path=path, title=t["title"] + " | FocusFlow Lab" if len(t["title"]) < 45 else t["title"], desc=t["desc"], og_title=t["name"] + " from FocusFlow Lab",
                  ld=ld, body=body, css_depth=2, extra_head=PLAN_CSS,

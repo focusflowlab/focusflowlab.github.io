@@ -354,6 +354,8 @@ def planner_detail(t):
       <p>Made by FocusFlow Lab. Questions: <a href="mailto:hello@thefocusflowlab.com">hello@thefocusflowlab.com</a>. Purchases are processed by Gumroad; see the <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
     </aside>"""
     full_title = f"{h1.replace(' (14 days)', '')} ({'PDF' if len(h1) > 30 else 'Printable PDF'}) | FocusFlow Lab" if not is_bundle else "All 14 Exam Study Planners Bundle, [[B]] | FocusFlow Lab"
+    if weeks:
+        full_title = f"{weeks}-Week {h1.split(f' {weeks}-Week')[0]} Study Plan: Printable PDF Planner"
     return path, shell(signup=False, path=path, title=full_title, desc=fill(desc)[:160].rsplit(" ", 1)[0] if len(fill(desc)) > 160 else desc, og_title=h1, ld=ld, body=body, css_depth=2, og_image=f"{SITE}/assets/products/planners/{thumb}.png",
                        extra_head='\n  <link rel="stylesheet" href="../../study-plan/assets/plan.css">')
 

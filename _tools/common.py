@@ -92,6 +92,10 @@ def KIT_FORM(indent="        "):
     return SIGNUP_FORM("Free Study Focus Kit: 5 printable worksheets", "Stop checking your phone, make notes you remember, clear your head before a session, get through long study days and cover your syllabus on time. One PDF, sent to your inbox.",
                        "Send me the kit", "", indent)
 
+def RESULT_FORM(indent="        "):
+    return SIGNUP_FORM("Free printable study planner and focus kit", "A weekly timetable, exam tracker, daily focus page and review log to print, plus 5 focus worksheets. Enter your email and it arrives in your inbox.",
+                       "Send me the kit", "", indent)
+
 def SIGNUP_FORM(title, text, cta, exam_field, indent):
     html = f'''<aside class="sheet tracker-offer" aria-label="{title}">
   <div class="tracker-copy">
