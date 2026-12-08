@@ -28,6 +28,7 @@
 - [Final grade calculator](https://thefocusflowlab.com/tools/final-grade-calculator/): the score needed on a final exam to reach a target course grade.
 - [GPA calculator](https://thefocusflowlab.com/tools/gpa-calculator/): semester and cumulative GPA on the US 4.0 scale.
 - [Weighted grade calculator](https://thefocusflowlab.com/tools/weighted-grade-calculator/): course grade from weighted categories.
+- [Study hours calculator](https://thefocusflowlab.com/tools/study-hours-calculator/): weekly study hours from credit hours.
 - [Study schedule maker](https://thefocusflowlab.com/tools/study-schedule-maker/): weekly study hours per subject up to each exam date.
 - [Reading planner](https://thefocusflowlab.com/tools/reading-planner/): pages per day to finish a reading by a deadline.
 - [Flashcards](https://thefocusflowlab.com/tools/flashcards/): flashcards with spaced repetition, stored in the browser.

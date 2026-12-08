@@ -349,6 +349,46 @@ TOOLS = [
             ("Can I save or print it?", "Press “Print or save as PDF”. Your subjects and dates also stay in this browser for next time."),
             ("What about big exams like the NCLEX or MCAT?", "For a single big exam, the exam-specific study plans are a better fit. They follow that exam’s content outline.")],
        script="study-schedule.js"),
+  dict(slug="study-hours-calculator", name="Study hours calculator", tag="Planning",
+       title="Study Hours Calculator: Hours per Credit Hour a Week",
+       desc="Work out how many hours a week to study from your credit hours. See the time per study day and your full week with classes and a job.",
+       h1="How many hours should you study?",
+       lead="Put in your credit hours. See your study time for the week and for each day.",
+       card="Weekly study hours from your credit hours.",
+       go="Count my hours",
+       tool="""        <form class="sheet" id="hours-form" novalidate aria-label="Study hours calculator">
+          <p class="sheet-title">Your semester</p>
+          <div class="fields fields-2b">
+            <div><label for="credits">Credit hours</label><input type="number" id="credits" min="1" max="30" step="0.5" placeholder="15" inputmode="decimal"></div>
+            <div><label for="hardCredits">Of those, in hard courses</label><input type="number" id="hardCredits" min="0" max="30" step="0.5" placeholder="0" inputmode="decimal"></div>
+            <div><label for="jobHours">Job hours a week</label><input type="number" id="jobHours" min="0" max="100" step="0.5" placeholder="0" inputmode="decimal"></div>
+            <div><label for="studyDays">Study days a week</label><select id="studyDays"><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option></select></div>
+          </div>
+          <div class="sheet-actions"><button class="btn" type="submit">Count my hours</button></div>
+          <p class="error" id="hours-error" role="alert"></p>
+          <div id="hours-result" class="count-result" hidden aria-live="polite">
+            <dl class="totals">
+              <div><dt>Study per week</dt><dd id="r-week"></dd></div>
+              <div><dt>Per study day</dt><dd id="r-day"></dd></div>
+              <div><dt>With class and job</dt><dd id="r-total"></dd></div>
+            </dl>
+            <p class="muted" id="r-note"></p>
+          </div>
+        </form>""",
+       how="""<p>The usual rule is <strong>2 to 3 hours of study each week for every credit hour</strong>, on top of class. This calculator counts 2 hours per credit, and 3 for the courses you mark as hard.</p>
+          <p>The 2-hour figure comes from the <a href="https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-600/subpart-A/section-600.2" rel="noopener">US federal definition of a credit hour</a>: one hour of class and at least two hours of work outside it each week, for about 15 weeks. The 3 hours for hard courses is a rule of thumb, not a requirement. Your school or syllabus may ask for something else.</p>
+          <ul>
+            <li><strong>Count class time too.</strong> The third figure adds one hour of class per credit and your job hours.</li>
+            <li><strong>Short term?</strong> A summer course packs the same work into fewer weeks. For a course half as long, double the weekly hours.</li>
+            <li><strong>Then share the hours out.</strong> The <a href="/tools/study-schedule-maker/">study schedule maker</a> splits your time between subjects.</li>
+          </ul>
+          <p><strong>Study hours by course load</strong></p>
+          <table class="mini-table"><thead><tr><th>Credit hours</th><th>Study per week</th></tr></thead><tbody><tr><td>3</td><td>6 to 9 hours</td></tr><tr><td>6</td><td>12 to 18 hours</td></tr><tr><td>9</td><td>18 to 27 hours</td></tr><tr><td>12</td><td>24 to 36 hours</td></tr><tr><td>15</td><td>30 to 45 hours</td></tr><tr><td>18</td><td>36 to 54 hours</td></tr></tbody></table>""",
+       faq=[("How many hours should I study for 15 credit hours?", "About 30 to 45 hours a week outside class, at 2 to 3 hours per credit. With 15 hours in class, that is a 45 to 60 hour week."),
+            ("How many hours should I study for 12 credit hours?", "About 24 to 36 hours a week outside class. Over 6 days that is 4 to 6 hours a day."),
+            ("How much should I study for a 3 credit class?", "About 6 to 9 hours a week: reading, homework and review, not counting the class itself."),
+            ("Do online classes need the same hours?", "Plan at least the same total. With no class meetings, the hour you would have spent in class goes into lectures and readings you do on your own.")],
+       script="study-hours.js"),
   dict(slug="reading-planner", name="Reading planner", tag="Planning",
        title="Reading Planner: How Many Pages a Day to Finish on Time",
        desc="Put in your page count and deadline. Get how many pages to read a day, a day-by-day page plan and review days before the deadline.",
@@ -557,14 +597,15 @@ RELATED = {
     "practice-score-tracker": ["error-log", "exam-countdown", "test-time-calculator"],
     "error-log": ["practice-score-tracker", "spaced-review", "flashcards"],
     "test-time-calculator": ["exam-countdown", "focus-timer", "study-schedule-maker"],
+    "study-hours-calculator": ["study-schedule-maker", "reading-planner", "gpa-calculator"],
     "focus-timer": ["exam-countdown", "study-schedule-maker", "flashcards"],
     "exam-countdown": ["study-schedule-maker", "test-time-calculator", "focus-timer"],
     "spaced-review": ["flashcards", "reading-planner", "focus-timer"],
     "final-grade-calculator": ["weighted-grade-calculator", "gpa-calculator", "exam-countdown"],
-    "gpa-calculator": ["final-grade-calculator", "weighted-grade-calculator", "study-schedule-maker"],
+    "gpa-calculator": ["final-grade-calculator", "weighted-grade-calculator", "study-hours-calculator"],
     "weighted-grade-calculator": ["final-grade-calculator", "gpa-calculator", "study-schedule-maker"],
-    "study-schedule-maker": ["exam-countdown", "focus-timer", "reading-planner"],
-    "reading-planner": ["study-schedule-maker", "spaced-review", "flashcards"],
+    "study-schedule-maker": ["study-hours-calculator", "exam-countdown", "reading-planner"],
+    "reading-planner": ["study-hours-calculator", "spaced-review", "flashcards"],
     "flashcards": ["spaced-review", "focus-timer", "reading-planner"],
 }
 
@@ -599,6 +640,8 @@ NEXT_STEP = {
                       "Free exam study plans", "/study-plan/", "See the [[P]] printable planners.", "/planners/"),
     "flashcards": ("Studying for a big exam?", "Cards work best inside a plan. Build a free week-by-week study plan for your exam, or print one.",
                    "Free exam study plans", "/study-plan/", "See the [[P]] printable planners.", "/planners/"),
+    "study-hours-calculator": ("Exams coming? Plan the hours.", "The Exam Sprint Planner is a printable 14-day plan with four focus blocks a day and a self-test after each. [[P]], 14-day no-questions refund.",
+                               "See the Exam Sprint Planner", "/planners/exam-sprint-planner/", "Or build a free exam study plan.", "/study-plan/"),
     "focus-timer": ("Take the focus blocks offline.", "The printable planners have daily pages with four focus blocks and a self-test after each. [[P]] each, 14-day no-questions refund.",
                     "See the planners", "/planners/", "Or build a free exam study plan.", "/study-plan/"),
 }
@@ -666,7 +709,7 @@ def embed_page(t):
 </html>
 """
 
-EXAMPLES = {"final-grade-calculator": ["final-form", {"current": "82", "weight": "30", "target": "85"}], "gpa-calculator": ["gpa-form", {"prevGpa": "3.2", "prevCredits": "45", "targetGpa": "3.3", "nextCredits": "15"}], "exam-countdown": ["countdown-form", {"examDate": "+42", "hoursPerDay": "3", "daysPerWeek": "5"}], "reading-planner": ["reading-form", {"totalPages": "420", "pagesRead": "60", "deadline": "+21", "readDays": "6"}]}
+EXAMPLES = {"study-hours-calculator": ["hours-form", {"credits": "15", "hardCredits": "6", "jobHours": "10"}], "final-grade-calculator": ["final-form", {"current": "82", "weight": "30", "target": "85"}], "gpa-calculator": ["gpa-form", {"prevGpa": "3.2", "prevCredits": "45", "targetGpa": "3.3", "nextCredits": "15"}], "exam-countdown": ["countdown-form", {"examDate": "+42", "hoursPerDay": "3", "daysPerWeek": "5"}], "reading-planner": ["reading-form", {"totalPages": "420", "pagesRead": "60", "deadline": "+21", "readDays": "6"}]}
 
 def example_button(t):
     if t['slug'] not in EXAMPLES:
@@ -748,7 +791,7 @@ def index_page():
         <h2>Which tool do you need?</h2>
         <div class="prose">
           <p><strong>Worried about grades?</strong> The <a href="/tools/weighted-grade-calculator/">weighted grade calculator</a> shows where you stand in a course, the <a href="/tools/final-grade-calculator/">final grade calculator</a> shows what you need on the final, and the <a href="/tools/gpa-calculator/">GPA calculator</a> shows how the semester changes your GPA.</p>
-          <p><strong>Exams coming up?</strong> Start with the <a href="/tools/exam-countdown/">exam countdown</a> to see your real study hours, then share them out with the <a href="/tools/study-schedule-maker/">study schedule maker</a>. For one big exam, use a <a href="/study-plan/">study plan</a> for that exam instead, and if you fall behind, the <a href="/app/">exam catch-up plan</a> re-spreads the work.</p>
+          <p><strong>Exams coming up?</strong> Start with the <a href="/tools/exam-countdown/">exam countdown</a> to see your real study hours, then share them out with the <a href="/tools/study-schedule-maker/">study schedule maker</a>. Taking a full course load? The <a href="/tools/study-hours-calculator/">study hours calculator</a> shows how many hours a week it needs. For one big exam, use a <a href="/study-plan/">study plan</a> for that exam instead, and if you fall behind, the <a href="/app/">exam catch-up plan</a> re-spreads the work.</p>
           <p><strong>Need it to stick?</strong> Make <a href="/tools/flashcards/">flashcards</a>, plan reviews with the <a href="/tools/spaced-review/">spaced review calendar</a>, and get through set reading with the <a href="/tools/reading-planner/">reading planner</a>. Then sit down with the <a href="/tools/focus-timer/">focus timer</a> and do one block at a time.</p>
           <p>Everything you type stays in your browser. Nothing is sent to us.</p>
         </div>

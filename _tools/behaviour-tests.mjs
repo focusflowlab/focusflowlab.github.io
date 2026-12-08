@@ -444,6 +444,21 @@ for (const [lastAgo, nBefore, want] of [[1, 3, 4], [2, 3, 1], [0, 5, 5]]) {
   }
 }
 
+// Study hours: 2 h per credit, 3 for hard ones; class and job added to the week; hard cannot exceed total.
+{
+  const page = await newPage();
+  await page.goto(`${BASE}/tools/study-hours-calculator/`, { waitUntil: 'networkidle0' });
+  const r = await page.evaluate(() => {
+    const $ = (id) => document.getElementById(id);
+    const run = (v) => { Object.entries(v).forEach(([k, x]) => { $(k).value = x; }); $('hours-form').requestSubmit(); return $('hours-result').hidden ? $('hours-error').textContent : ['r-week', 'r-day', 'r-total'].map((i) => $(i).textContent).join('|'); };
+    const out = [run({ credits: '15', hardCredits: '6', jobHours: '10', studyDays: '6' }), run({ credits: '12', hardCredits: '', jobHours: '', studyDays: '5' }), run({ hardCredits: '13' })];
+    localStorage.clear();
+    return out;
+  });
+  check(r[0] === '36 h|6 h|61 h' && r[1] === '24 h|4.8 h|36 h' && r[2].startsWith('Hard-course'), `study hours: ${r.join(' ; ')}`);
+  await page.close();
+}
+
 // 19. Embed pages load without script errors and still calculate.
 for (const [slug, setup, out] of [
   ['final-grade-calculator', { current: '78', weight: '40', target: '80' }, ['r-need', '83%']],
@@ -540,7 +555,7 @@ for (const [slug, setup, out] of [
     '{"exam":"nclex","target":"x","hours":"y","entries":[{"exam":"nclex","topic":"Pharmacological and Parenteral Therapies","right":"x","total":null},{"exam":"nclex","topic":5,"right":20,"total":10}],"items":[{"exam":"nclex","topic":"x","what":"q","reason":"zzz","review":"2026-01-01"},{"exam":"nclex","what":5,"reason":"gap"}]}'];
   const day = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
   const pages = [['ffl-final-grade', '/tools/final-grade-calculator/'], ['ffl-weighted-grade', '/tools/weighted-grade-calculator/'], ['ffl-gpa', '/tools/gpa-calculator/'],
-    ['ffl-pace', '/tools/test-time-calculator/'], ['ffl-reading', '/tools/reading-planner/'], ['ffl-countdown', '/tools/exam-countdown/'], ['ffl-study-schedule', '/tools/study-schedule-maker/'],
+    ['ffl-pace', '/tools/test-time-calculator/'], ['ffl-study-hours', '/tools/study-hours-calculator/'], ['ffl-reading', '/tools/reading-planner/'], ['ffl-countdown', '/tools/exam-countdown/'], ['ffl-study-schedule', '/tools/study-schedule-maker/'],
     ['ffl-scores', '/tools/practice-score-tracker/'], ['ffl-errorlog', '/tools/error-log/'], ['ffl-spaced-review', '/tools/spaced-review/'], ['ffl-flashcards', '/tools/flashcards/'],
     ['ffl-home-focus', '/'], ['ffl-timer-' + day, '/tools/focus-timer/'], ['ffl-plan-gre', '/study-plan/gre/'], ['ffl-scores', '/study-plan/nclex/']];
   for (const [key, url] of pages) {
@@ -711,6 +726,7 @@ for (const [slug, setup, out] of [
     ['reading-planner', { '#totalPages': '420', '#pagesRead': '60', $date: ['deadline', 16] }, ['#totalPages', '#pagesRead']],
     ['gpa-calculator', { '#prevGpa': '3.2', '#prevCredits': '45', '#targetGpa': '3.5', '#nextCredits': '15' }, ['.gpa-row input[type=number]', '#prevGpa', '#prevCredits', '#targetGpa', '#nextCredits']],
     ['weighted-grade-calculator', { '.wg-row:nth-child(1) input:nth-of-type(2)': '40', '.wg-row:nth-child(1) input:nth-of-type(3)': '80' }, ['.wg-row:nth-child(1) input:nth-of-type(2)', '.wg-row:nth-child(1) input:nth-of-type(3)']],
+    ['study-hours-calculator', { '#credits': '15', '#hardCredits': '6', '#jobHours': '10' }, ['#credits', '#hardCredits', '#jobHours']],
     ['study-schedule-maker', { '#ssHours': '3', $subjects: [['Math', 20], ['Biology', 25]] }, ['#ssHours']],
     ['/study-plan/gre/', { '#hoursPerDay': '2', $date: ['examDate', 60] }, ['#hoursPerDay']],
     ['/study-plan/nclex/', { '#hoursPerDay': '3', $date: ['examDate', 40] }, ['#hoursPerDay']],
