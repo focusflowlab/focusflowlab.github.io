@@ -4,15 +4,18 @@
 
 
 /* Hero: headline and sentence on the left, the planner sheet on the right */
-.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: start; padding: var(--space-xl) 0 var(--space-2xl); }
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: start; padding-top: var(--flow-block); }
 .hero.single { grid-template-columns: minmax(0, 1fr); }
-@media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-top: var(--space-md); } }
+@media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); gap: var(--flow-block); } }
 .hero h1 { font-size: var(--text-display-s); }
-.hero .lead { margin-top: var(--space-md); color: var(--color-muted); max-width: 46ch; }
-.hero-note { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); max-width: 44ch; }
+.hero .lead { margin-top: var(--flow-head); color: var(--color-muted); max-width: 46ch; }
+.hero-note { margin-top: var(--flow-text); font-size: var(--text-sm); color: var(--color-muted); max-width: 44ch; }
 
 /* The planner sheet form */
 .fields { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-sm); }
+/* Field rows: a second row sits one field gap below; a row after the buttons starts a new group, one card gap below */
+.fields + .fields, textarea + label { margin-top: var(--space-sm); }
+:is(.sheet-actions, .error) + .fields { margin-top: var(--flow-card); }
 @media (max-width: 700px) { .fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .fields > :first-child { grid-column: 1 / -1; } }
 
 label, legend { display: block; font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-xs); }
@@ -34,12 +37,12 @@ fieldset { border: 0; padding: 0; margin: var(--space-lg) 0 0; min-width: 0; }
 .topic input { accent-color: var(--color-accent); width: 16px; height: 16px; margin: 0; }
 .topic:has(input:checked) { background: var(--color-accent-wash); border-color: var(--color-accent); }
 .topic:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.sheet-actions { margin-top: var(--space-lg); display: flex; gap: var(--space-sm); flex-wrap: wrap; align-items: center; }
+.sheet-actions { margin-top: var(--flow-card); display: flex; gap: var(--space-sm); flex-wrap: wrap; align-items: center; }
 .privacy-line { font-size: var(--text-sm); color: var(--color-muted); margin: 0; }
 .error { color: var(--color-error); font-size: var(--text-sm); margin: var(--space-sm) 0 0; min-height: 1.4em; }
 
 /* The plan: a timetable, one ruled row per week */
-.plan { padding: var(--space-xs) 0 var(--space-lg); scroll-margin-top: var(--space-md); }
+.plan { scroll-margin-top: var(--space-md); }
 .plan:empty { display: none; }
 .plan-head { display: flex; justify-content: space-between; align-items: end; gap: var(--space-md); flex-wrap: wrap; border-bottom: 2px solid var(--color-ink); padding-bottom: var(--space-md); }
 .totals { display: flex; gap: var(--space-xl); flex-wrap: wrap; margin: 0; }
@@ -77,19 +80,19 @@ fieldset { border: 0; padding: 0; margin: var(--space-lg) 0 0; min-width: 0; }
 .plan-actions { margin-top: var(--space-lg); display: flex; gap: var(--space-sm); flex-wrap: wrap; }
 
 /* Reading sections below the tool */
-.reading { border-top: 1px solid var(--color-rule); padding: var(--space-2xl) 0 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: var(--gap-columns); }
+.reading { border-top: 1px solid var(--color-rule); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: var(--gap-columns); }
 .reading h2 { font-size: var(--text-3xl); }
-@media (max-width: 860px) { .reading { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } }
-.reading + .reading { margin-top: var(--space-2xl); }
+@media (max-width: 860px) { .reading { grid-template-columns: minmax(0, 1fr); gap: var(--flow-head); } }
 
 .faq details { border-bottom: 1px solid var(--color-rule); padding: var(--space-sm) 0; }
+.faq details:first-child { padding-top: 0; } /* the heading gap is --flow-head, not head + row padding */
 .faq summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 .faq summary:hover { color: var(--color-accent-ink); }
 .faq details p { margin: var(--space-xs) 0 0; color: var(--color-muted); }
 
-.kit { margin-top: var(--space-2xl); padding: var(--space-xl) 0 0; border-top: 2px solid var(--color-ink); display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); flex-wrap: wrap; }
+.kit { border-top: 2px solid var(--color-ink); display: flex; justify-content: space-between; align-items: center; gap: var(--flow-block); flex-wrap: wrap; }
 .kit h2 { font-size: var(--text-2xl); }
-.kit p { margin: var(--space-xs) 0 0; color: var(--color-muted); max-width: 52ch; }
+.kit p { margin: var(--flow-text) 0 0; color: var(--color-muted); max-width: 52ch; }
 
 /* Print: the timetable only, ink on white paper */
 @media print {
@@ -101,5 +104,3 @@ fieldset { border: 0; padding: 0; margin: var(--space-lg) 0 0; min-width: 0; }
 
 .topic:active { transform: translateY(1px); }
 
-/* Phones: tighter gap between the reading sections, closer to the other bands */
-@media (max-width: 860px) { .reading { padding-top: 32px; } .reading + .reading { margin-top: 32px; } }

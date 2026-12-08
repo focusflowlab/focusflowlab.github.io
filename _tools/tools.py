@@ -325,7 +325,7 @@ TOOLS = [
           <div class="row-head" aria-hidden="true"><span>Subject</span><span>Exam date</span><span>Work needed</span><span></span></div>
           <ol class="tool-rows" id="ss-rows"></ol>
           <div class="sheet-actions"><button class="btn btn-soft" type="button" id="add-subject">Add a subject</button></div>
-          <div class="fields fields-2b" style="margin-top:var(--space-md)">
+          <div class="fields fields-2b">
             <div><label for="ssHours">Study hours a day</label><input type="number" id="ssHours" min="0.5" max="14" step="0.5" value="3" inputmode="decimal"></div>
             <div><label for="ssDays">Days a week</label><select id="ssDays"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></div>
           </div>
@@ -403,7 +403,7 @@ TOOLS = [
             <div><label for="pagesRead">Already read</label><input type="number" id="pagesRead" min="0" step="1" placeholder="0" inputmode="numeric"></div>
             <div><label for="deadline">Finish by</label><input type="date" id="deadline"></div>
           </div>
-          <div class="fields fields-2b" style="margin-top:var(--space-sm)">
+          <div class="fields fields-2b">
             <div><label for="readDays">Reading days a week</label><select id="readDays"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></div>
             <div><label class="check" style="margin-top:28px"><input type="checkbox" id="reviewDays" checked> Keep the last 2 days for review</label></div>
           </div>
@@ -451,7 +451,7 @@ TOOLS = [
             <p class="sheet-title">New card <span><span id="fc-count">0</span> cards, <span id="fc-due">0</span> due</span></p>
             <label for="fcFront">Front (question)</label>
             <textarea id="fcFront" rows="2" maxlength="300" placeholder="What does furosemide do?"></textarea>
-            <label for="fcBack" style="margin-top:var(--space-sm)">Back (answer)</label>
+            <label for="fcBack">Back (answer)</label>
             <textarea id="fcBack" rows="2" maxlength="600" placeholder="Loop diuretic: blocks sodium and chloride reabsorption in the loop of Henle."></textarea>
             <div class="sheet-actions"><button class="btn btn-soft" type="submit">Add card</button><button class="btn" type="button" id="fc-start" disabled>Nothing due today</button></div>
             <p class="error" id="fc-error" role="alert"></p>
@@ -498,15 +498,15 @@ TOOLS = [
             <div><label for="sc-exam">Exam</label><select id="sc-exam"></select></div>
             <div><label for="sc-topic">Topic</label><select id="sc-topic"></select></div>
           </div>
-          <div class="fields fields-date" style="margin-top:var(--space-sm)">
+          <div class="fields fields-date">
             <div><label for="sc-right">Right</label><input type="number" id="sc-right" min="0" max="5000" step="1" inputmode="numeric" placeholder="32"></div>
             <div><label for="sc-total">Out of</label><input type="number" id="sc-total" min="1" max="5000" step="1" inputmode="numeric" placeholder="40"></div>
             <div><label for="sc-date">Date</label><input type="date" id="sc-date"></div>
           </div>
-          <div class="fields" style="margin-top:var(--space-sm)"><div><label for="sc-note">Note (optional)</label><input type="text" id="sc-note" maxlength="60" placeholder="Question bank, set 3"></div></div>
+          <div class="fields"><div><label for="sc-note">Note (optional)</label><input type="text" id="sc-note" maxlength="60" placeholder="Question bank, set 3"></div></div>
           <div class="sheet-actions"><button class="btn" type="submit">Add this set</button></div>
           <p class="error" id="sc-error" role="alert"></p>
-          <div class="fields fields-2b" style="margin-top:var(--space-md)">
+          <div class="fields fields-2b">
             <div><label for="sc-target">Your target accuracy (%)</label><input type="number" id="sc-target" min="1" max="100" step="1" inputmode="numeric" value="75"></div>
             <div><label for="sc-hours">Study hours next week</label><input type="number" id="sc-hours" min="0" max="100" step="0.5" inputmode="decimal" value="20"></div>
           </div>
@@ -556,8 +556,8 @@ TOOLS = [
             <div><label for="el-exam">Exam</label><select id="el-exam"></select></div>
             <div><label for="el-topic">Topic</label><select id="el-topic"></select></div>
           </div>
-          <div class="fields" style="margin-top:var(--space-sm)"><div><label for="el-what">What did you miss?</label><input type="text" id="el-what" maxlength="120" placeholder="Heparin antidote"></div></div>
-          <div class="fields fields-2b" style="margin-top:var(--space-sm)">
+          <div class="fields"><div><label for="el-what">What did you miss?</label><input type="text" id="el-what" maxlength="120" placeholder="Heparin antidote"></div></div>
+          <div class="fields fields-2b">
             <div><label for="el-reason">Why did you miss it?</label><select id="el-reason"></select></div>
             <div><label for="el-fix">What will you do about it? (optional)</label><input type="text" id="el-fix" maxlength="120" placeholder="Make 5 flashcards"></div>
           </div>

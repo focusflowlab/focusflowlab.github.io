@@ -669,6 +669,10 @@ STICK = """<p>A plan that survives week two beats a perfect one that doesn’t.<
             <li>When you miss a day, don’t double up. Carry on from where the plan says you are.</li>
           </ul>"""
 
+# Every exam here is in the extension's list (focusflowlab-extension/src/exams.js).
+EXT_LINE = '<p><strong>Keep the countdown in your toolbar.</strong> The free FocusFlow Exam Countdown extension shows the days left for your exam in one click, and saves what you enter on your device only. Get it for <a href="https://chromewebstore.google.com/detail/focusflow-exam-countdown/abekcbgibhbfccjbdfmghonmlflckelj" rel="noopener">Chrome</a> or <a href="https://microsoftedge.microsoft.com/addons/detail/kdobhhegokdlfhjcolkecjlephpbolag" rel="noopener">Edge</a>.</p>'
+
+
 def page(e):
     url = f"https://thefocusflowlab.com/study-plan/{e['slug']}/"
     cfg = dict(e["config"])
@@ -765,6 +769,7 @@ def page(e):
         <h2>What makes a plan stick</h2>
         <div class="prose">
           {STICK}
+          {EXT_LINE}
         </div>
       </section>
 
