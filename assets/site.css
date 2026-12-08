@@ -1062,3 +1062,6 @@ html { scroll-behavior: smooth; }
   .focus-band .section-head { margin: 0; }
   .focus-band .focus-day { margin: 0; width: 100%; }
 }
+
+/* "Block 1 of 4" on one line inside the focus-day ring */
+.fd-state { max-width: 12ch; }
