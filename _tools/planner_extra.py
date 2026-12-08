@@ -53,7 +53,7 @@ OFFICIAL = {
     "nclex-pn-6-week-planner": (["The NCLEX-PN gives you between 85 and 150 questions, with up to 5 hours to finish.",
                                  "Retakes need at least 45 days between attempts, and some jurisdictions allow fewer attempts a year than the standard limit."],
                                 [("NCSBN: NCLEX candidate bulletin", "https://www.ncsbn.org/public-files/NCLEX_Examination_Candidate_Bulletin_April_2026.pdf"),
-                                 ("NCSBN: NCLEX-PN test plan, April 2026", "https://www.nclex.com/files/2026_PN_Test%20Plan-F.pdf")]),
+                                 ("NCSBN: NCLEX-PN test plan, April 2026", "https://www.nclex.com/files/2026_pn_test-plan.pdf")]),
 }
 
 
