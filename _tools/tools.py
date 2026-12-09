@@ -35,10 +35,16 @@ PER_Q_TABLE = ('''
             <thead><tr><th scope="col">Questions</th>''' + "".join(f'<th scope="col">{t} min test</th>' for t in _TIMES) + "</tr></thead>\n            <tbody>\n" +
   "\n".join(f'            <tr><th scope="row">{n}</th>' + "".join(f"<td>{_pq(t, n)}</td>" for t in _TIMES) + "</tr>" for n in _COUNTS) + '''
             </tbody></table></div>
+          <h3>How long should a 20 question test take?</h3>
+          <p>In 30 minutes that is 1 min 30 s per question; in 45 minutes, 2 min 15 s; in 60 minutes, 3 minutes.</p>
           <h3>How long should a 30 question test take?</h3>
           <p>In 30 minutes that is 1 minute per question; in 45 minutes, 1 min 30 s; in 60 minutes, 2 minutes.</p>
+          <h3>How long should a 40 question test take?</h3>
+          <p>In 30 minutes that is 45 s per question; in 60 minutes, 1 min 30 s; in 90 minutes, 2 min 15 s.</p>
           <h3>How long should a 50 question test take?</h3>
           <p>In 60 minutes, 1 min 12 s per question; in 90 minutes, 1 min 48 s. If you keep 10% of an hour for review, you have about 1 min 05 s each.</p>
+          <h3>How long should a 60 question test take?</h3>
+          <p>In 60 minutes that is 1 minute per question; in 90 minutes, 1 min 30 s; in 120 minutes, 2 minutes.</p>
           <h3>How long should a 100 question test take?</h3>
           <p>In 120 minutes, 1 min 12 s per question; in 90 minutes, 54 s. For long tests, check your pace at the quarter, half and three-quarter marks.</p>''')
 
@@ -123,6 +129,7 @@ TOOLS = [
        title="Test Time Calculator: How Much Time Per Question?",
        desc="50 questions in 35 minutes is 42 seconds each. Enter your own time and question count to get time per question and pacing checkpoints. Free, no sign-up.",
        h1="How long can you spend on each question?",
+       hero_extra='<p class="hero-note">Exam coming up? <a href="/study-plan/">Make a free study plan</a> or <a href="#kit-email">get the free study kit</a>.</p>',
        lead="Put in the time and the number of questions. Get your pace and checkpoints.",
        card="Minutes per question and pacing checkpoints.",
        go="Work out my pace",
@@ -160,6 +167,10 @@ TOOLS = [
             ("Is anything saved?", "Only your last numbers, in this browser. Nothing is sent anywhere."),
             ("How long should a 50 question test take?", "That depends on the time you are given. In 60 minutes it is 1 minute 12 seconds per question; in 90 minutes, 1 minute 48 seconds."),
             ("How long should a 30 question test take?", "In 30 minutes, 1 minute per question; in 45 minutes, 1 minute 30 seconds; in 60 minutes, 2 minutes."),
+            ("How long should a 20 question test take?", "In 30 minutes, 1 minute 30 seconds per question; in 45 minutes, 2 minutes 15 seconds; in 60 minutes, 3 minutes."),
+            ("How long should a 40 question test take?", "In 30 minutes, 45 seconds per question; in 60 minutes, 1 minute 30 seconds; in 90 minutes, 2 minutes 15 seconds."),
+            ("How long should a 60 question test take?", "In 60 minutes, 1 minute per question; in 90 minutes, 1 minute 30 seconds; in 120 minutes, 2 minutes."),
+            ("How long should a 100 question test take?", "In 120 minutes, 1 minute 12 seconds per question; in 90 minutes, 54 seconds."),
             ("How many seconds per question is good?", "Divide your seconds by your questions: 60 minutes for 60 questions is 60 seconds each. Keep 5 to 15 percent back if you want time to review flagged questions.")],
        script="test-time.js"),
   dict(slug="spaced-review", name="Spaced review calendar", tag="Memory",
@@ -733,7 +744,7 @@ def tool_page(t):
         <div>
           <h1>{t['h1']}</h1>
           <p class="lead">{t['lead']}</p>
-          <p class="hero-note">Free, no sign-up. Works in your browser.</p>{example_button(t)}
+          <p class="hero-note">Free, no sign-up. Works in your browser.</p>{t.get('hero_extra','')}{example_button(t)}
         </div>
 {t['tool']}
       </section>
