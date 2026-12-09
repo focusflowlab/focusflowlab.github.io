@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BUNDLE_HREF = "/planners/all-exam-planners-bundle/"
 
 
-def previews(slug, kind):
+def previews(slug, kind, label=""):
     """Strip of three real inner pages, rendered from the PDF by page_previews.py."""
     nums = (3, 4, 5) if kind == "sprint" else (3, 6, 8)
     names = ("Exam map", "Priority grid", "14-day calendar") if kind == "sprint" else ("Exam map", "Daily focus page", "Error log")
@@ -18,7 +18,7 @@ def previews(slug, kind):
     for n, name in zip(nums, names):
         f = f"/assets/products/planners/pages/{slug}-{n}.webp"
         w, h = Image.open(ROOT / f.lstrip("/")).size
-        out.append(f'<figure><img src="{f}" alt="Planner page: {name}" width="{w}" height="{h}" loading="lazy" decoding="async"><figcaption>{name}</figcaption></figure>')
+        out.append(f'<figure><img src="{f}" alt="{label + " study planner page: " + name.lower() if label else "Planner page: " + name}" width="{w}" height="{h}" loading="lazy" decoding="async"><figcaption>{name}</figcaption></figure>')
     return '<div class="pd-previews">' + "".join(out) + "</div>"
 
 
@@ -27,12 +27,12 @@ def pages_list(items):
     return f'<ol class="pd-pages">\n{rows}\n        </ol>'
 
 
-def inside_section(kind, slug, weeks):
+def inside_section(kind, slug, weeks, label=""):
     h, items = what_you_get(kind, weeks)
     return f"""      <section class="pd-section" aria-labelledby="inside-title">
         <h2 id="inside-title">{h}</h2>
         <p>Real pages from the PDF, as you will print them.</p>
-        {previews(slug, kind)}
+        {previews(slug, kind, label)}
         {pages_list(items)}
       </section>"""
 
@@ -174,7 +174,7 @@ def bundle_sections(href):
       <section class="pd-section" aria-labelledby="every-title">
         <h2 id="every-title">The same 9 pages in every planner</h2>
         <p>Sample pages from the NCLEX-RN planner. Each of the 14 planners has this layout, set for its own exam.</p>
-        {previews("nclex-rn-8-week-planner", "exam")}
+        {previews("nclex-rn-8-week-planner", "exam", "Bundle sample, NCLEX-RN")}
         {pages_list(items)}
       </section>
 

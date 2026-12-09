@@ -162,7 +162,7 @@ def planners_page():
     <aside class="page-note" aria-label="About this page">
       <p>Made by FocusFlow Lab. Questions: <a href="mailto:hello@thefocusflowlab.com">hello@thefocusflowlab.com</a>. Exam names belong to their owners; FocusFlow Lab isn’t affiliated with or endorsed by any exam owner. Purchases are processed by Gumroad; see the <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
     </aside>"""
-    return shell(signup=False, path=path, title="Printable Study Planners: NCLEX, MCAT, GRE, CPA | FocusFlow Lab", desc=desc,
+    return shell(signup=False, path=path, title="Printable Study Planners for NCLEX, MCAT, GRE, CPA", desc=desc,
                  og_title="Printable study planners", ld=ld, body=body, css_depth=1, extra_head='\n  <link rel="stylesheet" href="../study-plan/assets/plan.css">')
 
 def about_page():
@@ -243,16 +243,16 @@ def planner_detail(t):
         inside_h = "The 14 planners in the bundle"
     elif is_sprint:
         h1 = "Exam Sprint Planner (14 days)"
-        lead = "A 14-day printable plan for the two weeks before your exams. Nine pages, in A4 and US Letter, ready to print tonight."
+        lead = "A 14-day printable study planner for the two weeks before your exams. Nine pages, in A4 and US Letter, ready to print tonight."
         inside = [("Exam map and priority grid", "Map the exam and set your priorities."), ("Sprint calendar", "Four focus blocks a day across the 14 days."),
                   ("Daily pages", "Each block ends with a self-test."), ("Active-recall tracker", "An active-recall tracker for your sprint.")]
-        desc = "A printable 14-day plan for the two weeks before your exams: exam map, priority grid, four focus blocks a day. [[P]], A4 and Letter PDFs, 14-day refund."
+        desc = "Printable 14-day exam study planner for the two weeks before your exams: exam map, priority grid, four focus blocks a day. [[P]], A4 and Letter PDFs, 14-day refund."
         inside_h = "What is inside"
     else:
         h1 = title
-        lead = f"{'An' if weeks == '8' else 'A'} {weeks}-week printable plan for {for_}. Nine pages, in A4 and US Letter, ready to print tonight."
+        lead = f"{'An' if weeks == '8' else 'A'} {weeks}-week printable study planner for {for_}. Nine pages, in A4 and US Letter, ready to print tonight."
         if is_mcat:
-            lead = "A 16-week printable plan for the MCAT. Content review in the first half, full-length tests in the second, CARS every week. Nine pages, in A4 and US Letter."
+            lead = "A 16-week printable study planner for the MCAT. Content review in the first half, full-length tests in the second, CARS every week. Nine pages, in A4 and US Letter."
             inside = [("Exam map", emap), (f"{weeks}-week overview", f"The whole plan across {weeks} weeks."), ("Weekly pages", "One page for each week."),
                       ("Daily focus pages", "Daily pages across the 16 weeks."), ("Full-length test log", "Record your section scores."),
                       ("Error log", "Write down the questions you missed."), ("Test-day checklist", "What to do and bring on the day.")]
@@ -260,8 +260,9 @@ def planner_detail(t):
             inside = [("Exam map", emap), (f"{weeks}-week overview", f"The whole plan across {weeks} weeks."), ("Weekly pages", "One page for each week."),
                       ("Daily focus pages", "Four focus blocks a day, with a self-test after each."),
                       ("Practice test log and error log", "Record your scores, and the questions you missed."), ("Test-day checklist", "What to do and bring on the day.")]
-        desc = (f"Printable {weeks}-week plan for {for_}: exam map, weekly and daily pages, error log and test-day checklist. [[P]], A4 and Letter PDFs, 14-day refund."
-                if not is_mcat else "Printable 16-week MCAT plan: content review first, full-length tests second, CARS every week. [[P]], A4 and Letter PDFs, 14-day refund.")
+        name = title.split(f" {weeks}-Week")[0]
+        desc = (f"{name} study planner: printable {weeks}-week study plan with exam map, weekly and daily pages, error log. [[P]], A4 and Letter PDFs, 14-day refund."
+                if not is_mcat else "MCAT study planner: printable 16-week study plan, content review first, full-length tests second, CARS every week. [[P]], A4 and Letter PDFs, 14-day refund.")
         inside_h = "What is inside"
     if not is_bundle:
         inside_h, _items = planner_value.what_you_get("sprint" if is_sprint else ("mcat" if is_mcat else "exam"), weeks)
@@ -292,13 +293,15 @@ def planner_detail(t):
     guides = "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in rel)
     sib = ITEMS[:3] if is_bundle else ([i for i in ITEMS if i[3] != link and group_of(i) == group_of(t)] + [i for i in ITEMS if i[3] != link and group_of(i) != group_of(t)])[:3]
     sibs = "\n".join(card(i) for i in sib)
-    faq = [("What do I get?", FAQ[0][1])] if not (is_mcat or is_sprint or is_bundle) else [(
+    faq = [(f"What do I get with the {title.split(f' {weeks}-Week')[0]} study planner?" if weeks else "What do I get?", FAQ[0][1])] if not (is_mcat or is_sprint or is_bundle) else [(
         "What do I get?", {"mcat-16-week-planner": "Two printable PDFs, A4 and US Letter, of 9 pages each: an exam map, a 16-week overview, weekly pages, daily focus pages, a full-length test log with section scores, an error log and a test-day checklist.",
                            "exam-sprint-planner": "Two printable PDFs, A4 and US Letter, of 9 pages each: an exam map and priority grid, a sprint calendar with four focus blocks a day, daily pages that end each block with a self-test, and an active-recall tracker."}.get(
             link, "All 14 exam-specific planners as A4 and US Letter PDFs. Each planner has 9 pages: an exam map, a week-by-week overview, weekly and daily focus pages, a practice test log, an error log and a test-day checklist."))]
     fx = None if (is_bundle or is_sprint) else planner_extra.facts(link, PLANNERS_MAP, EXAMS)
     if fx:
         faq += [(q, a) for q, a in fx["faq"]]
+        _lo, _hi, _w = fx["hrs"][0], fx["hrs"][1], int(fx["weeks"])
+        faq.append((f"How many hours should I study for the {fx['short']}?", f"Most people planning for {for_} put in about {_lo} to {_hi} hours in total, roughly {max(1, round(_lo / _w))} to {round(_hi / _w)} hours a week over {_w} weeks. That is a planning range, not an official figure: start from your own score and target."))
         extra = planner_extra.exam_sections(fx, link, for_)
     elif is_sprint:
         faq += planner_extra.SPRINT_FAQ
@@ -315,7 +318,7 @@ def planner_detail(t):
         <ul class="pd-list">
 {cards}
         </ul>
-      </section>''' if is_bundle else planner_value.inside_section(kind_, link, weeks).replace("      </section>", f"{note_exam}      </section>")
+      </section>''' if is_bundle else planner_value.inside_section(kind_, link, weeks, title.split(f" {weeks}-Week")[0] if weeks else "").replace("      </section>", f"{note_exam}      </section>")
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("Planners", "/planners/"), (h1.replace(" (14 days)", ""), path)])
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Product", "name": title if not is_sprint else "Exam Sprint Planner", "description": desc, "url": SITE + path,
@@ -345,7 +348,7 @@ def planner_detail(t):
       <section class="pd-section reading" aria-labelledby="free-title">
         <h2 id="free-title">Use it with the free plan</h2>
         <div class="reading-body">
-        <p>Not sure yet? Use our {free_links} to build a week-by-week schedule from your test date and the hours you have. The free <a href="/#free-kit">Study Focus Kit</a> includes a printable planner. The paid planner is the same system on paper, with logs and a checklist you can write on.</p>
+        <p>Not sure yet? Use our {free_links} to build a week-by-week schedule from your test date and the hours you have. The free <a href="/tools/">study tools</a> and <a href="/#free-kit">Study Focus Kit</a> include a printable planner. The paid planner is the same system on paper, with logs and a checklist you can write on.</p>
 {f'        <ul>{guides}</ul>' if guides else ''}
         </div>
       </section>
@@ -370,8 +373,10 @@ def planner_detail(t):
       <p>Made by FocusFlow Lab. Questions: <a href="mailto:hello@thefocusflowlab.com">hello@thefocusflowlab.com</a>. Purchases are processed by Gumroad; see the <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
     </aside>"""
     full_title = f"{h1.replace(' (14 days)', '')} ({'PDF' if len(h1) > 30 else 'Printable PDF'}) | FocusFlow Lab" if not is_bundle else "All 14 Exam Study Planners Bundle, [[B]] | FocusFlow Lab"
+    if is_sprint:
+        full_title = "Exam Sprint Study Planner: 14-Day Printable Plan (PDF)"
     if weeks:
-        full_title = f"{weeks}-Week {h1.split(f' {weeks}-Week')[0]} Study Plan: Printable PDF Planner"
+        full_title = f"{h1.split(f' {weeks}-Week')[0]} Study Planner: {weeks}-Week Printable Plan (PDF)"
     return path, shell(signup=False, path=path, title=full_title, desc=fill(desc)[:160].rsplit(" ", 1)[0] if len(fill(desc)) > 160 else desc, og_title=h1, ld=ld, body=body, css_depth=2, og_image=f"{SITE}/assets/products/planners/{thumb}.png",
                        extra_head='\n  <link rel="stylesheet" href="../../study-plan/assets/plan.css">')
 

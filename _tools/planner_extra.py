@@ -118,7 +118,7 @@ def exam_sections(f, link, for_):
       </section>
 
       <section class="pd-section reading" aria-labelledby="weeks-title">
-        <h2 id="weeks-title">How to use the {w} weeks</h2>
+        <h2 id="weeks-title">How to use the {w}-week {f["short"]} study plan</h2>
         <div class="reading-body">
           <ul class="pd-steps">
             <li><strong>{_span(1, rv)}: content review.</strong> Take one or two topics a day and finish each day with practice questions on what you covered.</li>
@@ -129,7 +129,7 @@ def exam_sections(f, link, for_):
       </section>
 
       <section class="pd-section reading" aria-labelledby="hours-title">
-        <h2 id="hours-title">Where the study hours go</h2>
+        <h2 id="hours-title">Where your {f["short"]} study hours go</h2>
         <div class="reading-body">
           <p>The exam map splits your time across the areas of the exam. {lead_in}</p>
           <table class="pd-table"><thead><tr><th scope="col">Area</th><th scope="col">{col}</th></tr></thead><tbody>{rows}</tbody></table>
