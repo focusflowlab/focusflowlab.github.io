@@ -28,6 +28,7 @@ TOKENS = {
     "[[P]]": money(PLANNER),
     "[[B]]": money(BUNDLE),
     "[[ALL]]": money(SEPARATE),
+    "[[SAVE]]": money(SEPARATE - BUNDLE),
     "[[PN]]": decimal(PLANNER),
     "[[BN]]": decimal(BUNDLE),
     "[[CUR]]": CURRENCY,

@@ -15,7 +15,7 @@ MONEY = re.compile(r"\$\d+(?:,\d{3})*(?:\.\d\d)?")
 
 def check(root):
     root = pathlib.Path(root)
-    allowed = {money(prices.PLANNER), money(prices.BUNDLE), money(prices.SEPARATE)}
+    allowed = {money(prices.PLANNER), money(prices.BUNDLE), money(prices.SEPARATE), money(prices.SEPARATE - prices.BUNDLE)}
     offer = {decimal(prices.PLANNER), decimal(prices.BUNDLE), "0"}
     probs = []
     if not prices.PARITY_OK:

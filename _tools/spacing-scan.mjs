@@ -78,7 +78,7 @@ for (const width of WIDTHS) {
       // small parts of one control or label: tag over a title, label over a field, a note under a form
       const MICRO = '.pd-note, label, legend, span, strong, small, .card-tag, .pc-tag, .form-note, .pd-facts, .finder-count, .plan-search-count, .embed-credit, .chips, .filter-chips, .kit-status, .error';
       const HEAD = /^H[1-3]$/; const TEXT = /^(P|UL|OL|BLOCKQUOTE|DL)$/;
-      const isText = (e) => TEXT.test(e.tagName) && !chrome(e) && !e.matches('.cards, .pc-grid, .rows, .videos, .chips, .choose-grid, .pd-list, .ruled, .bundle-links, .filter-chips, .pd-steps, .legend, .totals');
+      const isText = (e) => TEXT.test(e.tagName) && !chrome(e) && !e.matches('.cards, .pc-grid, .rows, .videos, .chips, .choose-grid, .pd-list, .pd-pages, .pd-benefits, .pd-check, .ruled, .bundle-links, .filter-chips, .pd-steps, .legend, .totals');
       const ATOMIC = 'p, h1, h2, h3, h4, ul, ol, dl, table, form, fieldset, details, figure, label, .fd-read, .fd-controls, .products, .chips, .filter-chips, a, button, nav, picture, img, svg, input, select, textarea, .btn, .chip, .pill, .actions, .offer-actions, .buy, .pd-buy, .sheet-actions, .kit-row, .fields, .totals, .plan-head, .week, .table-scroll';
       // stacked children inside a layout container
       const inset = (c) => { const b = c.getBoundingClientRect(); const s = getComputedStyle(c); const inner = [...c.children].map(vis).reduce(U, null); if (!inner || b.height <= 80 || b.width <= 200) return; if (!c.firstElementChild?.matches('picture, img')) add('card', name(c) + ' top', '', inner.top - b.top - parseFloat(s.borderTopWidth)); add('card', name(c) + ' bottom', '', b.bottom - inner.bottom - parseFloat(s.borderBottomWidth)); };

@@ -1066,3 +1066,45 @@ html { scroll-behavior: smooth; }
 
 /* "Block 1 of 4" on one line inside the focus-day ring */
 .fd-state { max-width: 12ch; }
+
+/* planner pages: benefit line on cards, page previews, numbered pages, benefit rows, fit cards, price cards */
+.pc-benefit { margin: 0; color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; }
+.pd-previews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: var(--flow-block) 0; }
+.pd-previews figure { margin: 0; }
+.pd-previews img { display: block; width: 100%; height: auto; border: 1px solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-card); background: var(--color-paper); }
+.pd-previews figcaption { margin-top: var(--flow-tight); color: var(--color-muted); font-size: var(--text-sm); text-align: center; }
+.pd-pages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-xl); }
+.pd-pages li { display: flex; gap: var(--space-sm); align-items: flex-start; color: var(--color-muted); }
+.pd-pages strong, .pd-benefits strong { display: block; color: var(--color-ink); font-family: var(--font-display); line-height: 1.25; }
+.pd-n { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-accent-wash); color: var(--color-accent-ink); font: 700 var(--text-sm)/1 var(--font-display); }
+.pd-benefits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.pd-benefits li { position: relative; border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: var(--flow-card) var(--flow-card) var(--flow-card) 3.5rem; color: var(--color-muted); }
+.pd-benefits li::before { content: "\2713"; position: absolute; left: var(--space-md); top: var(--flow-card); display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--color-accent); color: var(--color-on-accent); font-weight: 700; font-size: var(--text-sm); }
+.pd-fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--flow-block); }
+.pd-fit > div { border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: var(--flow-card); }
+.pd-fit-yes { background: var(--color-accent-wash); }
+.pd-fit h3 { margin: 0 0 var(--flow-head); font-size: var(--text-lg); }
+.pd-check { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--flow-tight); }
+.pd-check li { position: relative; padding-left: 1.75rem; }
+.pd-check li::before { position: absolute; left: 0; top: 0; font-weight: 700; }
+.pd-yes li::before { content: "\2713"; color: var(--color-accent); }
+.pd-no li::before { content: "\00D7"; color: var(--color-muted); }
+.pd-pricing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--flow-block); align-items: stretch; }
+.pd-plan { display: flex; flex-direction: column; gap: var(--flow-card); border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: var(--flow-card); background: var(--color-paper); }
+.pd-plan-main { border: 2px solid var(--color-accent); box-shadow: var(--shadow-lift); }
+.pd-plan-tag { align-self: flex-start; margin: 0; padding: var(--space-3xs) var(--space-xs); border-radius: 999px; background: var(--color-accent-wash); color: var(--color-accent-ink); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.pd-plan-tag.pd-save { background: var(--color-accent); color: var(--color-on-accent); font-size: var(--text-sm); }
+.pd-plan-head { display: flex; align-items: center; gap: var(--space-sm); }
+.pd-plan-head img { width: 64px; height: 64px; border-radius: var(--radius-control); }
+.pd-plan h3 { margin: 0; font-size: var(--text-lg); line-height: 1.25; }
+.pd-plan-price { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-2xs); }
+.pd-plan .pd-price { font-size: 2.75rem; }
+.pd-plan-sub { color: var(--color-muted); font-size: var(--text-sm); }
+.pd-plan .pd-check { flex: 1; }
+.pd-plan-btn { width: 100%; justify-content: center; text-align: center; }
+@media (max-width: 860px) {
+  .pd-previews { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+  .pd-pages, .pd-benefits, .pd-fit, .pd-pricing { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) { .pd-previews figcaption { font-size: var(--text-xs); } }
+.pd-plan-tag.pd-save { padding: var(--space-2xs) var(--space-sm); font-size: var(--text-base); letter-spacing: 0; text-transform: none; }

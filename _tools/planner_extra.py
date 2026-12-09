@@ -146,9 +146,8 @@ def sprint_sections():
         <div class="reading-body">
           <ul class="pd-steps">
             <li><strong>Day 1: map and priorities.</strong> Write down every topic the exam covers, then rank them by how much of the exam they are and how shaky you feel on each.</li>
-            <li><strong>Days 2 to 11: work down the list.</strong> Four focus blocks a day, each ending with a self-test. Spend the most blocks on heavy topics you are weak on.</li>
-            <li><strong>Days 12 and 13: fix the gaps.</strong> Redo the questions you missed and use the active-recall tracker to see what has not stuck.</li>
-            <li><strong>Day 14: stay light.</strong> A short review and your test-day preparation. New material now costs more than it gives.</li>
+            <li><strong>Days 2 to 12: work down the list.</strong> Four focus blocks a day, each ending with a self-test. Spend the most blocks on heavy topics you are weak on, and use the active-recall tracker to see what has not stuck.</li>
+            <li><strong>Days 13 and 14: mixed review.</strong> Redo the questions you missed across topics, and keep day 14 light. New material now costs more than it gives.</li>
           </ul>
         </div>
       </section>
@@ -180,10 +179,4 @@ def bundle_sections(items, planners, exams):
           <p class="pd-note">Hours are rough planning ranges for each exam, not official figures.</p>
         </div>
       </section>
-
-      <section class="pd-section reading" aria-labelledby="worth-title">
-        <h2 id="worth-title">Is the bundle worth it?</h2>
-        <div class="reading-body">
-          <p>Each planner costs [[P]], so any [[PARITY]] cost the same [[B]] as the bundle. The bundle starts saving you money from the [[NEXT]] planner. It suits students who sit more than one exam, such as the three CPA sections plus another test, or anyone who is still deciding between exams. If you only need one exam, buy that planner on its own.</p>
-        </div>
-      </section>"""
+"""

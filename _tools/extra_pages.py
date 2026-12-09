@@ -7,7 +7,7 @@ Add a planner by adding its slug to PLANNERS in exams.py and a thumbnail to asse
 import ast, json, pathlib, re
 from prices import fill
 from common import SITE, shell, crumbs, ORG
-import planner_extra
+import planner_extra, planner_value
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STORE = "https://store.thefocusflowlab.com/l/"
@@ -48,6 +48,14 @@ GROUPS = [("Short on time", ("exam-sprint",)), ("Nursing", ("nclex", "ati-teas")
 def group_of(t):  # shortcut: groups match by thumb-slug prefix, a new exam needs a key here
     return next(n for n, keys in GROUPS if t[5].startswith(keys))
 
+def benefit(t):
+    """One outcome line for a planner card (what the real 9 pages do)."""
+    title, dur, blurb, link, plan, thumb = t
+    if "bundle" in link: return "One planner for every exam you sit, or for the one you are still choosing."
+    if link == "exam-sprint-planner": return "Rank your topics, then follow four focus blocks a day for 14 days."
+    if link == "mcat-16-week-planner": return "Always know today's four blocks, your CARS practice and when each full-length test falls."
+    tail = ["a self-test after every block", "every missed question logged", "a checkpoint every week"][sum(map(ord, link)) % 3]
+    return f"Know what to study today: {dur.split()[0]} weeks mapped out, with {tail}."
 def card(t, price="[[P]]", meta=None, cta="Get the planner", group=True):
     title, dur, blurb, link, plan, thumb = t
     meta = meta or dur
@@ -58,6 +66,7 @@ def card(t, price="[[P]]", meta=None, cta="Get the planner", group=True):
             <p class="pc-tag">{g or "Bundle"} · {meta}</p>
             <h3><a href="/planners/{link}/">{nowrap_first(title)}</a></h3>
             <p class="pc-blurb">{blurb}</p>
+            <p class="pc-benefit">{benefit(t)}</p>
             <div class="pc-buy"><span class="pc-price">{price}</span><a class="btn" href="/planners/{link}/">{"See the bundle" if "bundle" in link else "See the planner"}</a></div>
           </div>
         </li>'''
@@ -254,6 +263,9 @@ def planner_detail(t):
         desc = (f"Printable {weeks}-week plan for {for_}: exam map, weekly and daily pages, error log and test-day checklist. [[P]], A4 and Letter PDFs, 14-day refund."
                 if not is_mcat else "Printable 16-week MCAT plan: content review first, full-length tests second, CARS every week. [[P]], A4 and Letter PDFs, 14-day refund.")
         inside_h = "What is inside"
+    if not is_bundle:
+        inside_h, _items = planner_value.what_you_get("sprint" if is_sprint else ("mcat" if is_mcat else "exam"), weeks)
+        inside = _items
     buy_text = "Get the bundle" if is_bundle else "Get the planner"
     cards = "\n".join(f'          <li><strong>{a}</strong>{b}</li>' for a, b in inside)
     if is_bundle:
@@ -294,8 +306,16 @@ def planner_detail(t):
     else:
         extra = planner_extra.bundle_sections(ITEMS, PLANNERS_MAP, EXAMS)
     faq += FAQ[1:]
+    value = planner_value.bundle_sections(f"{STORE}{link}?wanted=true") if is_bundle else planner_value.sections("sprint" if is_sprint else ("mcat" if is_mcat else "exam"), title, for_, weeks, thumb, f"{STORE}{link}?wanted=true")
     faq_html = "\n".join(f"        <h3>{q}</h3>\n        <p>{a}</p>" for q, a in faq)
     note_exam = "" if (is_bundle or is_sprint) else f"        <p>{CHECK}</p>\n" if emap.startswith("Rough") else ""
+    kind_ = "sprint" if is_sprint else ("mcat" if is_mcat else "exam")
+    inside_html = f'''      <section class="pd-section" aria-labelledby="inside-title">
+        <h2 id="inside-title">{inside_h}</h2>
+        <ul class="pd-list">
+{cards}
+        </ul>
+      </section>''' if is_bundle else planner_value.inside_section(kind_, link, weeks).replace("      </section>", f"{note_exam}      </section>")
     crumb_html, crumb_ld = crumbs([("Home", "/"), ("Planners", "/planners/"), (h1.replace(" (14 days)", ""), path)])
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Product", "name": title if not is_sprint else "Exam Sprint Planner", "description": desc, "url": SITE + path,
@@ -318,12 +338,8 @@ def planner_detail(t):
         <img src="/assets/products/planners/{thumb}.png" alt="{title} cover" width="400" height="400" decoding="async">
       </section>
 
-      <section class="pd-section" aria-labelledby="inside-title">
-        <h2 id="inside-title">{inside_h}</h2>
-        <ul class="pd-list">
-{cards}
-        </ul>
-{note_exam}      </section>
+{inside_html}
+{value}
 {extra}
 {day}
       <section class="pd-section reading" aria-labelledby="free-title">
